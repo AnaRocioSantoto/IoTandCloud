@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organizador gráfico Actividad 3.1: Cloud computing | USTA Tunja</title>
+  <style>
+    :root {
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --primary: #1ea7fd;
+      --navy: #0a1936;
+      --navy-mid: #142b54;
+      --teal: #0d9488;
+      --amber: #d97706;
+      --indigo: #4f46e5;
+      --rose: #e11d48;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-body);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .usta-header {
+      background: linear-gradient(135deg, #061024 0%, #091836 60%, #0d2147 100%);
+      color: #fff;
+      padding: 1.2rem 2rem;
+      border-bottom: 3px solid var(--primary);
+    }
+    .header-container, .orientation-inner, .nav-tabs, .main-content {
+      max-width: 1320px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .header-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .header-brand { display: flex; align-items: center; gap: 1.2rem; }
+    .header-logo { width: 68px; height: 68px; object-fit: contain; }
+    .header-info h1 { color: var(--primary); font-size: 1.55rem; margin-bottom: 0.2rem; }
+    .header-meta { font-size: 0.88rem; color: #cbd5e1; }
+    .header-meta strong { color: #fff; }
+    .header-actions { display: flex; gap: 0.65rem; flex-wrap: wrap; }
+    .btn-header {
+      background: rgba(255,255,255,0.07);
+      color: #fff;
+      border: 1.5px solid rgba(30,167,253,0.6);
+      padding: 0.55rem 1rem;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-header:hover { background: var(--primary); color: #071329; }
+    .orientation-banner {
+      background: #e0f2fe;
+      border-bottom: 1px solid #bae6fd;
+      padding: 0.7rem 2rem;
+      font-size: 0.85rem;
+      color: #0c4a6e;
+    }
+    .orientation-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .step-pill {
+      display: inline-block;
+      background: #fff;
+      padding: 0.2rem 0.65rem;
+      border-radius: 99px;
+      border: 1px solid #7dd3fc;
+      margin-left: 0.35rem;
+    }
+    .nav-wrapper {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .nav-tabs {
+      padding: 0.7rem 2rem;
+      display: flex;
+      gap: 0.6rem;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: #f8fafc;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1rem;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .tab-btn:hover { border-color: #94a3b8; color: var(--navy); }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .tab-badge {
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 0.72rem;
+      padding: 0.1rem 0.4rem;
+      border-radius: 5px;
+    }
+    .tab-btn.active .tab-badge { background: var(--primary); color: var(--navy); }
+    .main-content { padding: 1.75rem 2rem 3rem; flex: 1; }
+    .view-section { display: none; }
+    .view-section.active { display: block; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .section-header { margin-bottom: 1.5rem; }
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #0284c7;
+      background: #e0f2fe;
+      padding: 0.2rem 0.6rem;
+      border-radius: 5px;
+      margin-bottom: 0.4rem;
+    }
+    .section-header h2 { font-size: 1.42rem; color: var(--navy); margin-bottom: 0.3rem; }
+    .section-header p { color: var(--muted); font-size: 0.93rem; }
+
+    .central-hub {
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      color: #fff;
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border-left: 6px solid var(--primary);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.25rem;
+    }
+    .central-hub h3 { color: var(--primary); margin-bottom: 0.4rem; }
+    .central-hub p { font-size: 0.9rem; color: #e2e8f0; }
+    .nist-pillars { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .nist-chip {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(30,167,253,0.5);
+      color: #fff;
+      padding: 0.4rem 0.75rem;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nist-chip:hover { background: var(--primary); color: var(--navy); }
+
+    .figure-showcase {
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.35rem;
+      border: 1px solid var(--border);
+      margin-bottom: 1.75rem;
+    }
+    .figure-label { font-size: 0.75rem; font-weight: 700; color: #0284c7; text-transform: uppercase; }
+    .figure-title { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 0.75rem; }
+    .figure-canvas {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .figure-caption {
+      margin-top: 0.75rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 0.8rem;
+      color: #475569;
+    }
+    .figure-caption a { color: #0284c7; word-break: break-all; }
+
+    .cards-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-bottom: 1.75rem; }
+    .cards-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; margin-bottom: 1.75rem; }
+    @media (max-width: 1050px) {
+      .cards-grid-4, .cards-grid-3, .central-hub, .wizard-panel { grid-template-columns: 1fr; }
+    }
+
+    .concept-card {
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .concept-card.teal { border-top-color: var(--teal); }
+    .concept-card.amber { border-top-color: var(--amber); }
+    .concept-card.indigo { border-top-color: var(--indigo); }
+    .concept-card.rose { border-top-color: var(--rose); }
+    .concept-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.09); }
+    .card-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.4rem;
+    }
+    .concept-card h3 { font-size: 1.06rem; color: var(--navy); margin-bottom: 0.45rem; }
+    .concept-card p { font-size: 0.86rem; color: #475569; margin-bottom: 0.8rem; }
+    .pros-cons-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; font-size: 0.78rem; margin-bottom: 0.8rem; }
+    .mini-pro { background: #f0fdf4; color: #166534; padding: 0.4rem; border-radius: 6px; border: 1px solid #bbf7d0; }
+    .mini-con { background: #fff1f2; color: #9f1239; padding: 0.4rem; border-radius: 6px; border: 1px solid #fecdd3; }
+    .card-footer-action {
+      border-top: 1px solid var(--border);
+      padding-top: 0.6rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #0284c7;
+    }
+    .citation-tag { color: var(--muted); font-weight: 500; }
+
+    .wizard-panel {
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 1.75rem;
+    }
+    .control-group { margin-bottom: 1rem; }
+    .control-group label { display: block; font-size: 0.86rem; font-weight: 700; color: var(--navy); margin-bottom: 0.35rem; }
+    .control-group select {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 0.88rem;
+      background: #f8fafc;
+    }
+    .recommendation-card {
+      background: linear-gradient(145deg, #071329, #10254b);
+      color: #fff;
+      border-radius: 12px;
+      padding: 1.35rem;
+      border: 1px solid rgba(30,167,253,0.4);
+    }
+    .rec-badge {
+      display: inline-block;
+      background: rgba(30,167,253,0.2);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 0.2rem 0.6rem;
+      border-radius: 5px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+    .rec-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .rec-list { list-style: none; margin-bottom: 0.85rem; }
+    .rec-list li { font-size: 0.86rem; color: #e2e8f0; padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .rec-list li strong { color: #38bdf8; }
+    .portfolio-bridge-note {
+      background: rgba(13,148,136,0.2);
+      border: 1px solid rgba(45,212,191,0.45);
+      border-radius: 8px;
+      padding: 0.7rem;
+      font-size: 0.8rem;
+      color: #ccfbf1;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7,19,41,0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog {
+      background: #fff;
+      width: 100%;
+      max-width: 780px;
+      max-height: 86vh;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-header {
+      background: var(--navy);
+      color: #fff;
+      padding: 1rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--primary);
+    }
+    .modal-header span { font-size: 0.72rem; text-transform: uppercase; color: var(--primary); font-weight: 700; display: block; }
+    .modal-close {
+      background: rgba(255,255,255,0.12);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .modal-body { padding: 1.4rem; overflow-y: auto; font-size: 0.9rem; }
+    .modal-section { margin-bottom: 1rem; }
+    .modal-section h4 { font-size: 0.88rem; text-transform: uppercase; color: var(--navy); border-bottom: 1px solid var(--border); padding-bottom: 0.2rem; margin-bottom: 0.4rem; }
+    .modal-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-bottom: 1rem; }
+    @media (max-width: 600px) { .modal-grid-2 { grid-template-columns: 1fr; } }
+    .box-pros { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 0.8rem; }
+    .box-pros h5 { color: #166534; margin-bottom: 0.35rem; }
+    .box-cons { background: #fff1f2; border: 1px solid #fecdd3; border-radius: 8px; padding: 0.8rem; }
+    .box-cons h5 { color: #9f1239; margin-bottom: 0.35rem; }
+    .modal-list { padding-left: 1.1rem; font-size: 0.85rem; }
+    .apa-citation-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 0.7rem 0.9rem;
+      font-size: 0.82rem;
+      margin-top: 0.8rem;
+    }
+    .apa-ref-item { padding-left: 1.8rem; text-indent: -1.8rem; margin-bottom: 0.8rem; font-size: 0.88rem; }
+    .usta-footer { background: var(--navy); color: #94a3b8; text-align: center; padding: 1rem; font-size: 0.8rem; }
+    .usta-footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <header class="usta-header">
+    <div class="header-container">
+      <div class="header-brand">
+        <img src="logosantoto.png" alt="Logo Universidad Santo Tomás" class="header-logo" />
+        <div class="header-info">
+          <h1>Organizador gráfico de la Actividad  3.1: Conceptos de Cloud computing</h1>
+          <div class="header-meta">
+            Presentado por: <strong>Ana Rocío León Lugo</strong><br />
+            Curso de <strong>Internet de las Cosas y Cloud Computing</strong> 
+			<br />Presentado a:  Mg. <strong>Wilson Fernando Valdez Solís</strong>
+			<br />Curso Electivo: Internet de las cosas y <strong>Cloud Computing</strong>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-header" data-modal="guide-modal">🧭 Guía de navegación</button>
+        <button type="button" class="btn-header" data-modal="bib-modal">📖 Bibliografía</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="orientation-banner">
+    <div class="orientation-inner">
+      <div>
+        <strong>Navegación:</strong>
+        <span class="step-pill">1. Cambia entre las 4 pestañas</span>
+        <span class="step-pill">2. Haz clic en tarjetas y diagramas</span>
+        <span class="step-pill">3. Usa el orientador en la pestaña 04</span>
+      </div>
+      <button type="button" data-modal="guide-modal" style="background:none;border:none;color:#0369a1;font-weight:700;text-decoration:underline;cursor:pointer;">Ver guía detallada →</button>
+    </div>
+  </section>
+
+  <nav class="nav-wrapper">
+    <div class="nav-tabs">
+      <button type="button" class="tab-btn active" data-tab="view-paradigms"><span class="tab-badge">01</span> Cloud computing y Paradigmas</button>
+      <button type="button" class="tab-btn" data-tab="view-models"><span class="tab-badge">02</span> Modelos de Servicio e Implementación</button>
+      <button type="button" class="tab-btn" data-tab="view-components"><span class="tab-badge">03</span> Componentes de Arquitectura Cloud</button>
+      <button type="button" class="tab-btn" data-tab="view-selector"><span class="tab-badge">04</span> Guía de Selección Arquitectónica</button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+
+    <!-- PESTAÑA 01 -->
+    <section id="view-paradigms" class="view-section active">
+      <div class="section-header">
+        <span class="section-kicker">Conceptos fundamentales</span>
+        <h2>Definición, Características Esenciales y Paradigmas de Procesamiento</h2>
+        <p>Haz clic en cualquier característica esencial o tarjeta de paradigma para desplegar su análisis técnico, ventajas, desventajas, criterios de selección y respaldo.</p>
+      </div>
+
+      <div class="central-hub">
+        <div>
+          <h3>Computación en la Nube (Cloud Computing)</h3>
+          <p>Modelo que permite el acceso omnipresente, conveniente y bajo demanda a un conjunto compartido de recursos informáticos configurables (redes, servidores, almacenamiento, aplicaciones y servicios) que pueden aprovisionarse y liberarse rápidamente con mínimo esfuerzo de gestión (Mell &amp; Grance, 2011; Chaparro Becerra, 2025).</p>
+        </div>
+        <div>
+          <div style="font-size:0.76rem;text-transform:uppercase;color:#93c5fd;font-weight:700;margin-bottom:0.45rem;">5 Características Esenciales NIST:</div>
+          <div class="nist-pillars">
+            <button type="button" class="nist-chip" data-detail="nist_autoservicio">1. Autoservicio bajo demanda</button>
+            <button type="button" class="nist-chip" data-detail="nist_red">2. Acceso amplio a la red</button>
+            <button type="button" class="nist-chip" data-detail="nist_agrupamiento">3. Agrupamiento de recursos</button>
+            <button type="button" class="nist-chip" data-detail="nist_elasticidad">4. Rápida elasticidad</button>
+            <button type="button" class="nist-chip" data-detail="nist_medido">5. Servicio medido</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="figure-showcase">
+        <span class="figure-label">Figura 1 • Esquema Conceptual de Procesamiento</span>
+        <div class="figure-title">Continuo Arquitectónico: Edge Computing, Arquitectura Híbrida y Cloud Computing</div>
+        <div class="figure-canvas">
+          <svg viewBox="0 0 900 190" width="100%" style="max-width:900px;height:auto;">
+            <rect x="10" y="15" width="255" height="145" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+            <rect x="10" y="15" width="255" height="32" rx="8" fill="#0d9488"/>
+            <text x="137" y="36" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="bold">EDGE COMPUTING (Borde)</text>
+            <text x="137" y="68" text-anchor="middle" fill="#134e4a" font-size="11" font-weight="bold">Gateways / Sensores / IDF Local</text>
+            <text x="137" y="88" text-anchor="middle" fill="#334155" font-size="10.5">• Latencia ultrabaja (&lt; 10 ms)</text>
+            <text x="137" y="106" text-anchor="middle" fill="#334155" font-size="10.5">• Filtrado y control autónomo</text>
+            <text x="137" y="124" text-anchor="middle" fill="#334155" font-size="10.5">• Opera sin enlace WAN</text>
+            <text x="137" y="145" text-anchor="middle" fill="#0f766e" font-size="10" font-weight="bold">Proximidad física al dato</text>
+
+            <line x1="270" y1="88" x2="320" y2="88" stroke="#0284c7" stroke-width="2.5"/>
+            <text x="295" y="78" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="bold">.</text>
+
+            <rect x="322" y="15" width="255" height="145" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+            <rect x="322" y="15" width="255" height="32" rx="8" fill="#4f46e5"/>
+            <text x="449" y="36" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="bold">ENFOQUE HÍBRIDO</text>
+            <text x="449" y="68" text-anchor="middle" fill="#312e81" font-size="11" font-weight="bold">Orquestación Edge + Cloud</text>
+            <text x="449" y="88" text-anchor="middle" fill="#334155" font-size="10.5">• Respuesta crítica en sitio</text>
+            <text x="449" y="106" text-anchor="middle" fill="#334155" font-size="10.5">• Sincronización segura VPN/Dedicada</text>
+            <text x="449" y="124" text-anchor="middle" fill="#334155" font-size="10.5">• Balance costo / ancho de banda</text>
+            <text x="449" y="145" text-anchor="middle" fill="#4338ca" font-size="10" font-weight="bold">Convergencia operativa</text>
+
+            <line x1="582" y1="88" x2="632" y2="88" stroke="#0284c7" stroke-width="2.5"/>
+            <text x="607" y="78" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="bold">.</text>
+
+            <rect x="635" y="15" width="255" height="145" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <rect x="635" y="15" width="255" height="32" rx="8" fill="#0a1936"/>
+            <text x="762" y="36" text-anchor="middle" fill="#1ea7fd" font-size="12.5" font-weight="bold">CLOUD COMPUTING (Nube)</text>
+            <text x="762" y="68" text-anchor="middle" fill="#0c4a6e" font-size="11" font-weight="bold">Centros de Datos Hiperescala</text>
+            <text x="762" y="88" text-anchor="middle" fill="#334155" font-size="10.5">• Escalabilidad elástica masiva</text>
+            <text x="762" y="106" text-anchor="middle" fill="#334155" font-size="10.5">• Big Data, IA y Machine Learning</text>
+            <text x="762" y="124" text-anchor="middle" fill="#334155" font-size="10.5">• Pago por uso y respaldo global</text>
+            <text x="762" y="145" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="bold">Analítica profunda y gobierno</text>
+
+            <text x="15" y="180" fill="#475569" font-size="10" font-weight="bold">← Menor latencia y autonomía local</text>
+            <text x="885" y="180" text-anchor="end" fill="#475569" font-size="10" font-weight="bold">Mayor cómputo e históricos →</text>
+          </svg>
+        </div>
+        <div class="figure-caption">
+          <strong>Fuente:</strong> Adaptado de <em>Edge computing: Vision and challenges</em>, por W. Shi et al., 2016, <em>IEEE Internet of Things Journal</em>, 3(5), p. 639 (<a href="https://doi.org/10.1109/JIOT.2016.2579198" target="_blank" rel="noopener">https://doi.org/10.1109/JIOT.2016.2579198</a>) y <em>Internet de las Cosas y Cloud Computing</em>, por W. F. Chaparro Becerra, 2025, Ediciones USTA Tunja, pp. 125–128.
+        </div>
+      </div>
+
+      <div class="cards-grid-3">
+        <article class="concept-card" data-detail="paradigm_cloud">
+          <div>
+            <div class="card-tag"><span>Paradigma Centralizado</span><span>🔍 Ampliar</span></div>
+            <h3>Cloud Computing</h3>
+            <p>Procesamiento y almacenamiento centralizado en centros de datos de hiperescala accesibles vía Internet bajo demanda.</p>
+            <div class="pros-cons-mini">
+              <div class="mini-pro"><strong>+ Ventaja:</strong> Escalabilidad masiva y pago por uso (OpEx).</div>
+              <div class="mini-con"><strong>− Desventaja:</strong> Dependencia de red y mayor latencia.</div>
+            </div>
+          </div>
+          <div class="card-footer-action"><span></span><span class="citation-tag">(Mell &amp; Grance, 2011)</span></div>
+        </article>
+
+        <article class="concept-card teal" data-detail="paradigm_edge">
+          <div>
+            <div class="card-tag"><span>Paradigma Descentralizado</span><span>🔍 Ampliar</span></div>
+            <h3>Edge Computing</h3>
+            <p>Procesamiento y filtrado local de datos cerca de la fuente de generación (gateways, routers o dispositivos finales).</p>
+            <div class="pros-cons-mini">
+              <div class="mini-pro"><strong>+ Ventaja:</strong> Latencia ultrabaja y autonomía sin Internet.</div>
+              <div class="mini-con"><strong>− Desventaja:</strong> Cómputo limitado y gestión distribuida.</div>
+            </div>
+          </div>
+          <div class="card-footer-action"><span></span><span class="citation-tag">(Shi et al., 2016)</span></div>
+        </article>
+
+        <article class="concept-card indigo" data-detail="paradigm_hybrid_arch">
+          <div>
+            <div class="card-tag"><span>Paradigma Convergente</span><span>🔍 Ampliar</span></div>
+            <h3>Arquitectura Híbrida (Edge + Cloud)</h3>
+            <p>Combina respuesta crítica inmediata en el borde local con analítica histórica, almacenamiento masivo e IA en la nube.</p>
+            <div class="pros-cons-mini">
+              <div class="mini-pro"><strong>+ Ventaja:</strong> Optimiza ancho de banda y resiliencia.</div>
+              <div class="mini-con"><strong>− Desventaja:</strong> Mayor complejidad de sincronización.</div>
+            </div>
+          </div>
+          <div class="card-footer-action"><span></span><span class="citation-tag">(Chaparro Becerra, 2025)</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 02 -->
+    <section id="view-models" class="view-section">
+      <div class="section-header">
+        <span class="section-kicker">Taxonomía Estándar NIST / ISO</span>
+        <h2>Modelos de Servicio (IaaS, PaaS, SaaS) y Modelos de Implementación</h2>
+        <p>Explora las ilustraciones de separación de responsabilidades y topologías de despliegue. Haz clic en cada modelo para abrir su ficha técnica.</p>
+      </div>
+
+      <div class="figure-showcase">
+        <span class="figure-label">Figura 2 • Modelos de Servicio en la Nube</span>
+        <div class="figure-title">Separación de Responsabilidades: On-Premises, IaaS, PaaS y SaaS</div>
+        <div class="figure-canvas">
+          <svg viewBox="0 0 900 265" width="100%" style="max-width:900px;height:auto;">
+            <rect x="220" y="6" width="14" height="14" rx="3" fill="#3b82f6"/><text x="242" y="17" fill="#1e293b" font-size="11.5" font-weight="bold">Gestiona el Cliente</text>
+            <rect x="480" y="6" width="14" height="14" rx="3" fill="#0f172a"/><text x="502" y="17" fill="#1e293b" font-size="11.5" font-weight="bold">Gestiona el Proveedor Cloud</text>
+
+            <g transform="translate(20, 32)">
+              <rect width="195" height="28" rx="5" fill="#334155"/><text x="97" y="18" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">On-Premises</text>
+              <rect y="33" width="195" height="22" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="97" y="48" text-anchor="middle" fill="#1e3a8a" font-size="10.5">Aplicaciones</text>
+              <rect y="59" width="195" height="22" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="97" y="74" text-anchor="middle" fill="#1e3a8a" font-size="10.5">Datos y Acceso</text>
+              <rect y="85" width="195" height="22" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="97" y="100" text-anchor="middle" fill="#1e3a8a" font-size="10.5">Runtime / Middleware</text>
+              <rect y="111" width="195" height="22" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="97" y="126" text-anchor="middle" fill="#1e3a8a" font-size="10.5">Sistema Operativo</text>
+              <rect y="137" width="195" height="22" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="97" y="152" text-anchor="middle" fill="#1e3a8a" font-size="10.5">Virtualización</text>
+              <rect y="163" width="195" height="22" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="97" y="178" text-anchor="middle" fill="#1e3a8a" font-size="10.5">Servidores y Storage</text>
+              <rect y="189" width="195" height="22" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="97" y="204" text-anchor="middle" fill="#1e3a8a" font-size="10.5">Redes y Energía</text>
+            </g>
+
+            <g transform="translate(242, 32)" style="cursor:pointer;" data-detail="service_iaas">
+              <rect width="195" height="28" rx="5" fill="#0284c7"/><text x="97" y="18" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">IaaS</text>
+              <rect y="33" width="195" height="22" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="97" y="48" text-anchor="middle" fill="#1e3a8a" font-size="10.5">Aplicaciones</text>
+              <rect y="59" width="195" height="22" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="97" y="74" text-anchor="middle" fill="#1e3a8a" font-size="10.5">Datos y Acceso</text>
+              <rect y="85" width="195" height="22" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="97" y="100" text-anchor="middle" fill="#1e3a8a" font-size="10.5">Runtime / Middleware</text>
+              <rect y="111" width="195" height="22" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="97" y="126" text-anchor="middle" fill="#1e3a8a" font-size="10.5">Sistema Operativo</text>
+              <rect y="137" width="195" height="22" rx="4" fill="#0f172a"/><text x="97" y="152" text-anchor="middle" fill="#38bdf8" font-size="10.5">Virtualización</text>
+              <rect y="163" width="195" height="22" rx="4" fill="#0f172a"/><text x="97" y="178" text-anchor="middle" fill="#38bdf8" font-size="10.5">Servidores y Storage</text>
+              <rect y="189" width="195" height="22" rx="4" fill="#0f172a"/><text x="97" y="204" text-anchor="middle" fill="#38bdf8" font-size="10.5">Redes y Energía</text>
+            </g>
+
+            <g transform="translate(464, 32)" style="cursor:pointer;" data-detail="service_paas">
+              <rect width="195" height="28" rx="5" fill="#0d9488"/><text x="97" y="18" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PaaS</text>
+              <rect y="33" width="195" height="22" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="97" y="48" text-anchor="middle" fill="#1e3a8a" font-size="10.5">Aplicaciones</text>
+              <rect y="59" width="195" height="22" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="97" y="74" text-anchor="middle" fill="#1e3a8a" font-size="10.5">Datos y Acceso</text>
+              <rect y="85" width="195" height="22" rx="4" fill="#0f172a"/><text x="97" y="100" text-anchor="middle" fill="#38bdf8" font-size="10.5">Runtime / Middleware</text>
+              <rect y="111" width="195" height="22" rx="4" fill="#0f172a"/><text x="97" y="126" text-anchor="middle" fill="#38bdf8" font-size="10.5">Sistema Operativo</text>
+              <rect y="137" width="195" height="22" rx="4" fill="#0f172a"/><text x="97" y="152" text-anchor="middle" fill="#38bdf8" font-size="10.5">Virtualización</text>
+              <rect y="163" width="195" height="22" rx="4" fill="#0f172a"/><text x="97" y="178" text-anchor="middle" fill="#38bdf8" font-size="10.5">Servidores y Storage</text>
+              <rect y="189" width="195" height="22" rx="4" fill="#0f172a"/><text x="97" y="204" text-anchor="middle" fill="#38bdf8" font-size="10.5">Redes y Energía</text>
+            </g>
+
+            <g transform="translate(686, 32)" style="cursor:pointer;" data-detail="service_saas">
+              <rect width="195" height="28" rx="5" fill="#d97706"/><text x="97" y="18" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">SaaS</text>
+              <rect y="33" width="195" height="22" rx="4" fill="#0f172a"/><text x="97" y="48" text-anchor="middle" fill="#38bdf8" font-size="10.5">Aplicaciones</text>
+              <rect y="59" width="195" height="22" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="97" y="74" text-anchor="middle" fill="#1e3a8a" font-size="10.5">Datos y Usuarios</text>
+              <rect y="85" width="195" height="22" rx="4" fill="#0f172a"/><text x="97" y="100" text-anchor="middle" fill="#38bdf8" font-size="10.5">Runtime / Middleware</text>
+              <rect y="111" width="195" height="22" rx="4" fill="#0f172a"/><text x="97" y="126" text-anchor="middle" fill="#38bdf8" font-size="10.5">Sistema Operativo</text>
+              <rect y="137" width="195" height="22" rx="4" fill="#0f172a"/><text x="97" y="152" text-anchor="middle" fill="#38bdf8" font-size="10.5">Virtualización</text>
+              <rect y="163" width="195" height="22" rx="4" fill="#0f172a"/><text x="97" y="178" text-anchor="middle" fill="#38bdf8" font-size="10.5">Servidores y Storage</text>
+              <rect y="189" width="195" height="22" rx="4" fill="#0f172a"/><text x="97" y="204" text-anchor="middle" fill="#38bdf8" font-size="10.5">Redes y Energía</text>
+            </g>
+          </svg>
+        </div>
+        <div class="figure-caption">
+          <strong>Fuente:</strong> Adaptado de Red Hat, Inc. (2023), <em>IaaS frente a PaaS frente a SaaS</em> (<a href="https://www.redhat.com/es/topics/cloud-computing/iaas-vs-paas-vs-saas" target="_blank" rel="noopener">https://www.redhat.com/es/topics/cloud-computing/iaas-vs-paas-vs-saas</a>) y Microsoft Learn (2024), <em>Responsabilidad compartida en la nube</em> (<a href="https://learn.microsoft.com/es-es/azure/security/fundamentals/shared-responsibility" target="_blank" rel="noopener">https://learn.microsoft.com/es-es/azure/security/fundamentals/shared-responsibility</a>).
+        </div>
+      </div>
+
+      <div class="cards-grid-3">
+        <article class="concept-card" data-detail="service_iaas">
+          <div>
+            <div class="card-tag"><span>Nivel Infraestructura</span><span>🔍 Ampliar</span></div>
+            <h3>IaaS — Infraestructura como Servicio</h3>
+            <p>Cómputo virtualizado, almacenamiento y redes virtuales sobre los que el cliente instala SO y aplicaciones.</p>
+            <div class="pros-cons-mini">
+              <div class="mini-pro"><strong>+ Ventaja:</strong> Control granular del SO sin hardware físico.</div>
+              <div class="mini-con"><strong>− Desventaja:</strong> Requiere parches y seguridad de SO.</div>
+            </div>
+          </div>
+          <div class="card-footer-action"><span>Profundizar en IaaS</span><span class="citation-tag">(Armbrust et al., 2010)</span></div>
+        </article>
+
+        <article class="concept-card teal" data-detail="service_paas">
+          <div>
+            <div class="card-tag"><span>Nivel Plataforma</span><span>🔍 Ampliar</span></div>
+            <h3>PaaS — Plataforma como Servicio</h3>
+            <p>Entorno gestionado con runtime, middleware, bases de datos y CI/CD para desplegar código directamente.</p>
+            <div class="pros-cons-mini">
+              <div class="mini-pro"><strong>+ Ventaja:</strong> Acelera desarrollo y abstrae servidores.</div>
+              <div class="mini-con"><strong>− Desventaja:</strong> Menor control de bajo nivel y lock-in.</div>
+            </div>
+          </div>
+          <div class="card-footer-action"><span>Profundizar en PaaS</span><span class="citation-tag">(Mell &amp; Grance, 2011)</span></div>
+        </article>
+
+        <article class="concept-card amber" data-detail="service_saas">
+          <div>
+            <div class="card-tag"><span>Nivel Aplicación</span><span>🔍 Ampliar</span></div>
+            <h3>SaaS — Software como Servicio</h3>
+            <p>Aplicaciones completas multitenant alojadas en la nube, accesibles vía navegador web o API por suscripción.</p>
+            <div class="pros-cons-mini">
+              <div class="mini-pro"><strong>+ Ventaja:</strong> Despliegue inmediato sin mantenimiento.</div>
+              <div class="mini-con"><strong>− Desventaja:</strong> Personalización limitada.</div>
+            </div>
+          </div>
+          <div class="card-footer-action"><span>Profundizar en SaaS</span><span class="citation-tag">(Cusumano, 2010)</span></div>
+        </article>
+      </div>
+
+      <div class="figure-showcase">
+        <span class="figure-label">Figura 3 • Modelos de Implementación en la Nube</span>
+        <div class="figure-title">Topologías de Despliegue: Nube Pública, Privada, Híbrida y Comunitaria</div>
+        <div class="figure-canvas">
+          <svg viewBox="0 0 900 185" width="100%" style="max-width:900px;height:auto;">
+            <g transform="translate(10,12)" style="cursor:pointer;" data-detail="deploy_public">
+              <rect width="208" height="160" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+              <rect width="208" height="28" rx="8" fill="#0284c7"/><text x="104" y="19" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="bold">1. Nube Pública</text>
+              <rect x="34" y="42" width="140" height="32" rx="6" fill="#bae6fd" stroke="#0369a1"/><text x="104" y="62" text-anchor="middle" fill="#0c4a6e" font-size="10" font-weight="bold">Nube Multitenant</text>
+              <rect x="20" y="92" width="48" height="22" rx="4" fill="#fff" stroke="#0284c7"/><text x="44" y="107" text-anchor="middle" fill="#0369a1" font-size="9">Org. A</text>
+              <rect x="80" y="92" width="48" height="22" rx="4" fill="#fff" stroke="#0284c7"/><text x="104" y="107" text-anchor="middle" fill="#0369a1" font-size="9">Org. B</text>
+              <rect x="140" y="92" width="48" height="22" rx="4" fill="#fff" stroke="#0284c7"/><text x="164" y="107" text-anchor="middle" fill="#0369a1" font-size="9">Org. C</text>
+              <text x="104" y="138" text-anchor="middle" fill="#334155" font-size="9.5">Acceso vía Internet • Pago por uso</text>
+            </g>
+            <g transform="translate(234,12)" style="cursor:pointer;" data-detail="deploy_private">
+              <rect width="208" height="160" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+              <rect width="208" height="28" rx="8" fill="#4f46e5"/><text x="104" y="19" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="bold">2. Nube Privada</text>
+              <rect x="24" y="42" width="160" height="72" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-dasharray="4 3"/>
+              <text x="104" y="66" text-anchor="middle" fill="#312e81" font-size="10" font-weight="bold">Perímetro Exclusivo</text>
+              <text x="104" y="88" text-anchor="middle" fill="#4338ca" font-size="9.5">Single-Tenant (Una Org.)</text>
+              <text x="104" y="138" text-anchor="middle" fill="#334155" font-size="9.5">Máximo control y soberanía</text>
+            </g>
+            <g transform="translate(458,12)" style="cursor:pointer;" data-detail="deploy_hybrid">
+              <rect width="208" height="160" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+              <rect width="208" height="28" rx="8" fill="#0d9488"/><text x="104" y="19" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="bold">3. Nube Híbrida</text>
+              <rect x="16" y="48" width="74" height="46" rx="6" fill="#e0e7ff" stroke="#4f46e5"/><text x="53" y="75" text-anchor="middle" fill="#312e81" font-size="9.5" font-weight="bold">Privada</text>
+              <rect x="118" y="48" width="74" height="46" rx="6" fill="#bae6fd" stroke="#0284c7"/><text x="155" y="75" text-anchor="middle" fill="#0c4a6e" font-size="9.5" font-weight="bold">Pública</text>
+              <line x1="90" y1="71" x2="118" y2="71" stroke="#0f766e" stroke-width="2.5"/>
+              <text x="104" y="114" text-anchor="middle" fill="#0f766e" font-size="9" font-weight="bold">VPN / Enlace Dedicado</text>
+              <text x="104" y="138" text-anchor="middle" fill="#334155" font-size="9.5">Portabilidad de datos y cargas</text>
+            </g>
+            <g transform="translate(682,12)" style="cursor:pointer;" data-detail="deploy_community">
+              <rect width="208" height="160" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+              <rect width="208" height="28" rx="8" fill="#d97706"/><text x="104" y="19" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="bold">4. Nube Comunitaria</text>
+              <rect x="28" y="42" width="152" height="32" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="104" y="62" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="bold">Consorcio Sectorial</text>
+              <rect x="20" y="92" width="52" height="22" rx="4" fill="#fff" stroke="#d97706"/><text x="46" y="107" text-anchor="middle" fill="#92400e" font-size="9">Ent. 1</text>
+              <rect x="78" y="92" width="52" height="22" rx="4" fill="#fff" stroke="#d97706"/><text x="104" y="107" text-anchor="middle" fill="#92400e" font-size="9">Ent. 2</text>
+              <rect x="136" y="92" width="52" height="22" rx="4" fill="#fff" stroke="#d97706"/><text x="162" y="107" text-anchor="middle" fill="#92400e" font-size="9">Ent. 3</text>
+              <text x="104" y="138" text-anchor="middle" fill="#334155" font-size="9.5">Normas y misión compartida</text>
+            </g>
+          </svg>
+        </div>
+        <div class="figure-caption">
+          <strong>Fuente:</strong> Elaborado a partir de <em>The NIST definition of cloud computing</em> (SP 800-145), por P. Mell y T. Grance, 2011 (<a href="https://doi.org/10.6028/NIST.SP.800-145" target="_blank" rel="noopener">https://doi.org/10.6028/NIST.SP.800-145</a>) y Amazon Web Services (2024), <em>Modelos de implementación en la nube</em> (<a href="https://aws.amazon.com/es/types-of-cloud-computing/" target="_blank" rel="noopener">https://aws.amazon.com/es/types-of-cloud-computing/</a>).
+        </div>
+      </div>
+
+      <div class="cards-grid-4">
+        <article class="concept-card" data-detail="deploy_public">
+          <div>
+            <div class="card-tag"><span>Compartida</span><span>🔍 Ampliar</span></div>
+            <h3>Nube Pública</h3>
+            <p>Infraestructura de terceros disponible para múltiples organizaciones vía Internet.</p>
+            <div class="pros-cons-mini">
+              <div class="mini-pro"><strong>+ Ventaja:</strong> Cero CapEx inicial.</div>
+              <div class="mini-con"><strong>− Desventaja:</strong> Menor control físico.</div>
+            </div>
+          </div>
+          <div class="card-footer-action"><span>Ver criterios</span><span class="citation-tag">(Mell &amp; Grance, 2011)</span></div>
+        </article>
+
+        <article class="concept-card indigo" data-detail="deploy_private">
+          <div>
+            <div class="card-tag"><span>Dedicada</span><span>🔍 Ampliar</span></div>
+            <h3>Nube Privada</h3>
+            <p>Entorno exclusivo para una sola organización on-premise o dedicado.</p>
+            <div class="pros-cons-mini">
+              <div class="mini-pro"><strong>+ Ventaja:</strong> Soberanía total.</div>
+              <div class="mini-con"><strong>− Desventaja:</strong> Alto CapEx inicial.</div>
+            </div>
+          </div>
+          <div class="card-footer-action"><span>Ver criterios</span><span class="citation-tag">(Sultan, 2010)</span></div>
+        </article>
+
+        <article class="concept-card teal" data-detail="deploy_hybrid">
+          <div>
+            <div class="card-tag"><span>Integración Dual</span><span>🔍 Ampliar</span></div>
+            <h3>Nube Híbrida</h3>
+            <p>Orquestación entre nube privada y pública con enlaces seguros.</p>
+            <div class="pros-cons-mini">
+              <div class="mini-pro"><strong>+ Ventaja:</strong> Balance seguridad/escala.</div>
+              <div class="mini-con"><strong>− Desventaja:</strong> Mayor complejidad.</div>
+            </div>
+          </div>
+          <div class="card-footer-action"><span>Ver criterios</span><span class="citation-tag">(Chaparro Becerra, 2025)</span></div>
+        </article>
+
+        <article class="concept-card amber" data-detail="deploy_community">
+          <div>
+            <div class="card-tag"><span>Sectorial</span><span>🔍 Ampliar</span></div>
+            <h3>Nube Comunitaria</h3>
+            <p>Infraestructura compartida por entidades con objetivos regulatorios comunes.</p>
+            <div class="pros-cons-mini">
+              <div class="mini-pro"><strong>+ Ventaja:</strong> Costos compartidos.</div>
+              <div class="mini-con"><strong>− Desventaja:</strong> Gobernanza compleja.</div>
+            </div>
+          </div>
+          <div class="card-footer-action"><span>Ver criterios</span><span class="citation-tag">(ISO/IEC 22123-1, 2023)</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 03 -->
+    <section id="view-components" class="view-section">
+      <div class="section-header">
+        <span class="section-kicker">Bloques Constructivos Agnósticos</span>
+        <h2>Componentes Fundamentales de la Infraestructura Cloud</h2>
+        <p>Explora los 6 pilares tecnológicos que habilitan cualquier entorno en la nube Chaparro Becerra. Haz clic en cada tarjeta para ver su detalle.</p>
+      </div>
+
+      <div class="cards-grid-3">
+        <article class="concept-card" data-detail="comp_virtualization">
+          <div>
+            <div class="card-tag"><span>Capa de Abstracción</span><span>🔍 Ampliar</span></div>
+            <h3>1. Virtualización e Hipervisores</h3>
+            <p>Abstrae el hardware físico mediante hipervisores (Tipo 1 y 2) y contenedores para ejecutar cargas aisladas sobre un mismo servidor.</p>
+            <div class="pros-cons-mini">
+              <div class="mini-pro"><strong>+ Ventaja:</strong> Alta consolidación y migración en caliente.</div>
+              <div class="mini-con"><strong>− Desventaja:</strong> Overhead si se sobrecompromete.</div>
+            </div>
+          </div>
+          <div class="card-footer-action"><span>Detalle técnico</span><span class="citation-tag">(Barham et al., 2003)</span></div>
+        </article>
+
+        <article class="concept-card teal" data-detail="comp_compute">
+          <div>
+            <div class="card-tag"><span>Capa de Procesamiento</span><span>🔍 Ampliar</span></div>
+            <h3>2. Computación Elástica y Serverless</h3>
+            <p>Provisión dinámica de máquinas virtuales, contenedores y ejecución por eventos (FaaS) con autoescalado horizontal y vertical.</p>
+            <div class="pros-cons-mini">
+              <div class="mini-pro"><strong>+ Ventaja:</strong> Ajuste automático ante picos.</div>
+              <div class="mini-con"><strong>− Desventaja:</strong> Sobrecostos sin políticas de control.</div>
+            </div>
+          </div>
+          <div class="card-footer-action"><span>Detalle técnico</span><span class="citation-tag">(Dean &amp; Ghemawat, 2004)</span></div>
+        </article>
+
+        <article class="concept-card amber" data-detail="comp_storage">
+          <div>
+            <div class="card-tag"><span>Capa de Persistencia</span><span>🔍 Ampliar</span></div>
+            <h3>3. Almacenamiento Distribuido</h3>
+            <p>Almacenamiento de objetos (no estructurado), bloques (baja latencia para BD) y archivos compartidos con replicación redundante.</p>
+            <div class="pros-cons-mini">
+              <div class="mini-pro"><strong>+ Ventaja:</strong> Alta durabilidad y ciclo de vida.</div>
+              <div class="mini-con"><strong>− Desventaja:</strong> Cargos por transferencia y API.</div>
+            </div>
+          </div>
+          <div class="card-footer-action"><span>Detalle técnico</span><span class="citation-tag">(Ghemawat et al., 2003)</span></div>
+        </article>
+
+        <article class="concept-card indigo" data-detail="comp_networking">
+          <div>
+            <div class="card-tag"><span>Capa de Conectividad</span><span>🔍 Ampliar</span></div>
+            <h3>4. Redes Virtuales y Balanceo</h3>
+            <p>Redes privadas virtuales (VPC/VNet), subredes públicas/privadas, balanceadores de carga, CDN y enlaces dedicados híbridos.</p>
+            <div class="pros-cons-mini">
+              <div class="mini-pro"><strong>+ Ventaja:</strong> Aislamiento lógico y alta disponibilidad.</div>
+              <div class="mini-con"><strong>− Desventaja:</strong> Complejidad de rutas y ACL.</div>
+            </div>
+          </div>
+          <div class="card-footer-action"><span>Detalle técnico</span><span class="citation-tag">(Jain &amp; Paul, 2013)</span></div>
+        </article>
+
+        <article class="concept-card rose" data-detail="comp_security">
+          <div>
+            <div class="card-tag"><span>Capa Transversal</span><span>🔍 Ampliar</span></div>
+            <h3>5. Seguridad, IAM y Auditoría</h3>
+            <p>Control de identidad y acceso (RBAC, MFA), cifrado en tránsito y reposo, monitoreo continuo y planes de recuperación (DRP).</p>
+            <div class="pros-cons-mini">
+              <div class="mini-pro"><strong>+ Ventaja:</strong> Trazabilidad total y mínimo privilegio.</div>
+              <div class="mini-con"><strong>− Desventaja:</strong> Riesgo por mala configuración.</div>
+            </div>
+          </div>
+          <div class="card-footer-action"><span>Detalle técnico</span><span class="citation-tag">(Zissis &amp; Lekkas, 2012)</span></div>
+        </article>
+
+        <article class="concept-card" data-detail="comp_bigdata_iot">
+          <div>
+            <div class="card-tag"><span>Capa Analítica</span><span>🔍 Ampliar</span></div>
+            <h3>6. Ecosistemas IoT, Big Data e IA</h3>
+            <p>Ingesta masiva de telemetría, tuberías ETL, procesamiento distribuido en lotes o tiempo real y modelos predictivos escalables.</p>
+            <div class="pros-cons-mini">
+              <div class="mini-pro"><strong>+ Ventaja:</strong> Analítica avanzada sin hardware propio.</div>
+              <div class="mini-con"><strong>− Desventaja:</strong> Retos de interoperabilidad y latencia.</div>
+            </div>
+          </div>
+          <div class="card-footer-action"><span>Detalle técnico</span><span class="citation-tag">(Hashem et al., 2015)</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 04 -->
+    <section id="view-selector" class="view-section">
+      <div class="section-header">
+        <span class="section-kicker">Herramienta de Decisión Técnica</span>
+        <h2>Orientador para la Selección de Modelo y Arquitectura Cloud</h2>
+        <p>Ajusta los cuatro parámetros operativos de tu proyecto tecnológico para obtener una recomendación fundamentada sobre el paradigma, modelo de implementación, nivel de servicio y componentes clave.</p>
+      </div>
+
+      <div class="wizard-panel">
+        <div>
+          <div class="control-group">
+            <label for="sel-latency">1. Requisito de latencia y autonomía local</label>
+            <select id="sel-latency">
+              <option value="realtime">Crítica en milisegundos / operación autónoma sin Internet</option>
+              <option value="mixed" selected>Mixta: respuesta local inmediata + analítica histórica en nube</option>
+              <option value="standard">Estándar: tolera latencia de red WAN / Internet</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="sel-compliance">2. Soberanía de datos y cumplimiento normativo</label>
+            <select id="sel-compliance">
+              <option value="strict">Estricto: datos sensibles deben residir en infraestructura propia</option>
+              <option value="hybrid" selected>Intermedio: datos críticos locales y telemetría/analítica en nube</option>
+              <option value="flexible">Flexible: cumplimiento estándar bajo certificaciones de nube pública</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="sel-control">3. Nivel de control administrativo requerido</label>
+            <select id="sel-control">
+              <option value="infra">Alto: control sobre sistema operativo, redes virtuales y servidores (IaaS)</option>
+              <option value="platform" selected>Medio: foco en código, APIs y motores de datos sin gestionar SO (PaaS)</option>
+              <option value="app">Bajo: consumo directo de software listo para operar (SaaS)</option>
+            </select>
+          </div>
+          <div class="control-group" style="margin-bottom:0;">
+            <label for="sel-workload">4. Comportamiento de la carga de trabajo</label>
+            <select id="sel-workload">
+              <option value="spiky" selected>Variable con picos impredecibles o eventos de telemetría</option>
+              <option value="steady">Estable y predecible 24/7 con uso continuo de recursos</option>
+              <option value="batch">Procesamiento esporádico por lotes o entrenamiento de modelos</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="recommendation-card" id="rec-output"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="usta-footer">
+    <strong>Universidad Santo Tomás — Seccional Tunja</strong> | Campus Virtual • Esp. en Gestión de Nuevas Tecnologías de las Telecomunicaciones 
+  </footer>
+
+  <!-- MODAL DETALLE -->
+  <div class="modal-backdrop" id="detail-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div><span id="modal-category">Categoría</span><h3 id="modal-title">Título</h3></div>
+        <button type="button" class="modal-close" data-close="detail-modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body-content"></div>
+    </div>
+  </div>
+
+  <!-- MODAL GUÍA -->
+  <div class="modal-backdrop" id="guide-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div><span>Instructivo</span><h3>Guía de Navegación para el Lector</h3></div>
+        <button type="button" class="modal-close" data-close="guide-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section">
+          <h4>1. Consulta de la Información General (Vista Panorámica)</h4>
+          <ul class="modal-list">
+            <li><strong>4 pestañas temáticas:</strong> (01) Mapa General y Paradigmas, (02) Modelos de Servicio e Implementación, (03) Componentes de Arquitectura Cloud y (04) Guía de Selección Arquitectónica.</li>
+            <li><strong>Diagramas:</strong> Las Figuras 1, 2 y 3 ilustran gráficamente los paradigmas, las capas IaaS/PaaS/SaaS y los modelos de despliegue con su enlace de referencia.</li>
+          </ul>
+        </div>
+        <div class="modal-section">
+          <h4>2. Consulta de la Información Específica (Profundización)</h4>
+          <ul class="modal-list">
+            <li><strong>Fichas emergentes:</strong> Haz clic en cualquier chip NIST, diagrama o tarjeta para ver la descripción técnica completa, ventajas, desventajas, criterios de selección y referencia APA 7.ª edición.</li>
+            <li><strong>Orientador interactivo (Pestaña 04):</strong> Combina 4 variables de diseño para obtener una recomendación arquitectónica.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL BIBLIOGRAFÍA -->
+  <div class="modal-backdrop" id="bib-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div><span>Fuentes Académicas y Estándares</span><h3>Referencias Bibliográficas (Normas APA 7.ª Edición)</h3></div>
+        <button type="button" class="modal-close" data-close="bib-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="apa-ref-item">Amazon Web Services. (2024). <em>Tipos de computación en la nube: Modelos de implementación</em>. https://aws.amazon.com/es/types-of-cloud-computing/</div>
+        <div class="apa-ref-item">Armbrust, M., Fox, A., Griffith, R., Joseph, A. D., Katz, R., Konwinski, A., Lee, G., Patterson, D., Rabkin, A., Stoica, I., &amp; Zaharia, M. (2010). A view of cloud computing. <em>Communications of the ACM</em>, <em>53</em>(4), 50–58. https://doi.org/10.1145/1721654.1721672</div>
+        <div class="apa-ref-item">Barham, P., Dragovic, B., Fraser, K., Hand, S., Harris, T., Ho, A., Neugebauer, R., Pratt, I., &amp; Warfield, A. (2003). Xen and the art of virtualization. <em>ACM SIGOPS Operating Systems Review</em>, <em>37</em>(5), 164–177. https://doi.org/10.1145/1165389.945462</div>
+        <div class="apa-ref-item">Chaparro Becerra, W. F. (2025). <em>Internet de las Cosas y Cloud Computing</em> (pp. 123–176). Ediciones USTA Tunja.</div>
+        <div class="apa-ref-item">Cusumano, M. (2010). Cloud computing and SaaS as new computing platforms. <em>Communications of the ACM</em>, <em>53</em>(4), 27–29. https://doi.org/10.1145/1721654.1721667</div>
+        <div class="apa-ref-item">Dean, J., &amp; Ghemawat, S. (2004). MapReduce: Simplified data processing on large clusters. En <em>OSDI'04</em> (pp. 137–150). USENIX Association.</div>
+        <div class="apa-ref-item">Ghemawat, S., Gobioff, H., &amp; Leung, S. T. (2003). The Google file system. <em>ACM SIGOPS Operating Systems Review</em>, <em>37</em>(5), 29–43. https://doi.org/10.1145/1165389.945450</div>
+        <div class="apa-ref-item">Hashem, I. A. T., Yaqoob, I., Anuar, N. B., Mokhtar, S., Gani, A., &amp; Khan, S. U. (2015). The rise of "big data" on cloud computing: Review and open research issues. <em>Information Systems</em>, <em>47</em>, 98–115. https://doi.org/10.1016/j.is.2014.07.006</div>
+        <div class="apa-ref-item">International Organization for Standardization. (2023). <em>Information technology — Cloud computing — Overview and vocabulary</em> (ISO/IEC Standard No. 22123-1:2023). https://www.iso.org/standard/82758.html</div>
+        <div class="apa-ref-item">Jain, R., &amp; Paul, S. (2013). Network virtualization and software defined networking for cloud computing: A survey. <em>IEEE Communications Magazine</em>, <em>51</em>(11), 24–31. https://doi.org/10.1109/MCOM.2013.6658648</div>
+        <div class="apa-ref-item">Mell, P., &amp; Grance, T. (2011). <em>The NIST definition of cloud computing</em> (Special Publication 800-145). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-145</div>
+        <div class="apa-ref-item">Microsoft. (2024). <em>Responsabilidad compartida en la nube</em>. Microsoft Learn. https://learn.microsoft.com/es-es/azure/security/fundamentals/shared-responsibility</div>
+        <div class="apa-ref-item">Red Hat, Inc. (2023). <em>IaaS frente a PaaS frente a SaaS</em>. https://www.redhat.com/es/topics/cloud-computing/iaas-vs-paas-vs-saas</div>
+        <div class="apa-ref-item">Shi, W., Cao, J., Zhang, Q., Li, Y., &amp; Xu, L. (2016). Edge computing: Vision and challenges. <em>IEEE Internet of Things Journal</em>, <em>3</em>(5), 637–646. https://doi.org/10.1109/JIOT.2016.2579198</div>
+        <div class="apa-ref-item">Sultan, N. (2010). Cloud computing for education: A new dawn? <em>International Journal of Information Management</em>, <em>30</em>(2), 109–116. https://doi.org/10.1016/j.ijinfomgt.2009.09.004</div>
+        <div class="apa-ref-item">Zissis, D., &amp; Lekkas, D. (2012). Addressing cloud computing security issues. <em>Future Generation Computer Systems</em>, <em>28</em>(3), 583–592. https://doi.org/10.1016/j.future.2010.12.006</div>
+      </div>
+	  <div class="modal-body">
+	     <strong>Declaración de Uso de IA:</strong> En la construcción de esta presentación interactiva en HTML5 se empleó asistencia de inteligencia artificial generativa (Gemini) como apoyo en la estructuración del código web, diseño de diagramas vectoriales SVG.</strong>
+      </div>
+	</div>
+  </div>
+
+  <script>
+    const DATA = {
+      nist_autoservicio: {
+        cat: "Característica Esencial NIST (1/5)",
+        title: "Autoservicio bajo demanda (On-Demand Self-Service)",
+        desc: "El consumidor aprovisiona unilateralmente capacidades de cómputo y almacenamiento de forma automática sin requerir intervención humana con el proveedor.",
+        pros: ["Elimina tiempos de espera administrativos.", "Automatizable mediante portales web, CLI o Infraestructura como Código (IaC)."],
+        cons: ["Riesgo de proliferación descontrolada de recursos (sprawl) sin cuotas.", "Exige buenas prácticas para evitar configuraciones inseguras."],
+        sel: "Indispensable en entornos ágiles, laboratorios y despliegues continuos.",
+        apa: "Mell, P., & Grance, T. (2011). The NIST definition of cloud computing (SP 800-145)."
+      },
+      nist_red: {
+        cat: "Característica Esencial NIST (2/5)",
+        title: "Acceso amplio a la red (Broad Network Access)",
+        desc: "Las capacidades están disponibles en red mediante mecanismos estándar para clientes heterogéneos (móviles, portátiles, estaciones de trabajo).",
+        pros: ["Habilita trabajo distribuido y teleoperación ubicua.", "Estandariza integración vía protocolos abiertos (HTTPS, REST, MQTT)."],
+        cons: ["Dependencia de la estabilidad y ancho de banda de Internet.", "Requiere cifrado en tránsito y control de acceso robusto."],
+        sel: "Clave para organizaciones multisede y plataformas de monitoreo remoto.",
+        apa: "Mell, P., & Grance, T. (2011). The NIST definition of cloud computing (SP 800-145)."
+      },
+      nist_agrupamiento: {
+        cat: "Característica Esencial NIST (3/5)",
+        title: "Agrupamiento de recursos (Resource Pooling)",
+        desc: "Los recursos físicos y virtuales del proveedor se agrupan bajo un modelo multi-inquilino (multitenant) asignándose dinámicamente según demanda.",
+        pros: ["Maximiza eficiencia energética y uso de hardware.", "Reduce costos unitarios por economías de escala."],
+        cons: ["Abstracción de ubicación física exacta.", "Posible efecto 'vecino ruidoso' sin instancias dedicadas."],
+        sel: "Adecuado para cargas empresariales estándar sin restricciones de aislamiento físico.",
+        apa: "Mell, P., & Grance, T. (2011). The NIST definition of cloud computing (SP 800-145)."
+      },
+      nist_elasticidad: {
+        cat: "Característica Esencial NIST (4/5)",
+        title: "Rápida elasticidad (Rapid Elasticity)",
+        desc: "Las capacidades se aprovisionan y liberan elásticamente, escalando hacia afuera (scale-out) y adentro (scale-in) según la demanda.",
+        pros: ["Absorbe picos súbitos sin degradar el servicio.", "Libera recursos ociosos en horas valle."],
+        cons: ["Exige arquitecturas sin estado (stateless).", "Sin límites de escalado puede elevar costos ante picos anómalos."],
+        sel: "Esencial en sistemas con tráfico variable e ingesta masiva de eventos.",
+        apa: "Mell, P., & Grance, T. (2011). The NIST definition of cloud computing (SP 800-145)."
+      },
+      nist_medido: {
+        cat: "Característica Esencial NIST (5/5)",
+        title: "Servicio medido (Measured Service)",
+        desc: "Los sistemas controlan y optimizan el uso de recursos mediante medición transparente (cómputo, almacenamiento, ancho de banda).",
+        pros: ["Métricas auditables en tiempo real.", "Convierte gasto de capital (CapEx) en gasto operativo (OpEx)."],
+        cons: ["Presupuesto variable si la demanda fluctúa.", "Cargos por transferencia saliente (egress) si no se optimiza."],
+        sel: "Ideal para proyectos con gobernanza financiera FinOps.",
+        apa: "Mell, P., & Grance, T. (2011). The NIST definition of cloud computing (SP 800-145)."
+      },
+      paradigm_cloud: {
+        cat: "Paradigma de Computación",
+        title: "Cloud Computing (Procesamiento Centralizado)",
+        desc: "Entrega de cómputo, almacenamiento, bases de datos y analítica vía Internet desde centros de datos de hiperescala.",
+        pros: ["Capacidad masiva para Big Data e IA.", "Alta disponibilidad y DRP multirregión."],
+        cons: ["Dependencia total de conectividad WAN.", "Latencia incompatible con control en milisegundos."],
+        sel: "Seleccionar para analítica histórica, acceso global y elasticidad masiva.",
+        apa: "Mell & Grance (2011); Chaparro Becerra, W. F. (2025).  (pp. 125–127)."
+      },
+      paradigm_edge: {
+        cat: "Paradigma de Computación",
+        title: "Edge Computing (Computación en el Borde)",
+        desc: "Procesamiento y filtrado local cerca de la fuente de datos (gateways, routers o dispositivos finales).",
+        pros: ["Latencia ultrabaja (< 10 ms) y autonomía sin Internet.", "Reduce consumo de ancho de banda WAN."],
+        cons: ["Capacidad de cómputo y almacenamiento limitada.", "Gestión distribuida de múltiples nodos físicos."],
+        sel: "Seleccionar en IoT crítico, control industrial y operación offline.",
+        apa: "Shi, W. et al. (2016). Edge computing: Vision and challenges. IEEE IoT Journal, 3(5), 637–646; Chaparro Becerra (2025, pp. 126–128)."
+      },
+      paradigm_hybrid_arch: {
+        cat: "Paradigma Convergente",
+        title: "Arquitectura Híbrida (Edge + Cloud)",
+        desc: "Los nodos Edge ejecutan filtrado y control local inmediato, mientras la nube centraliza históricos, modelos de IA y tableros.",
+        pros: ["Combina inmediatez en borde con analítica profunda en nube.", "Optimiza costos de red y resiliencia."],
+        cons: ["Mayor complejidad de sincronización y seguridad extremo a extremo.", "Requiere orquestación distribuida."],
+        sel: "Estándar de referencia para infraestructuras modernas de IoT y telecomunicaciones.",
+        apa: "Chaparro Becerra, W. F. (2025). Internet de las Cosas y Cloud Computing (pp. 128–129). Ediciones USTA Tunja."
+      },
+      service_iaas: {
+        cat: "Modelo de Servicio",
+        title: "IaaS — Infraestructura como Servicio",
+        desc: "Suministro de servidores virtuales, almacenamiento y redes virtuales; el cliente administra desde el sistema operativo hacia arriba.",
+        pros: ["Máximo control sobre SO, red y migraciones lift-and-shift.", "Elimina compra de hardware físico."],
+        cons: ["El cliente gestiona parches de SO, hardening y respaldos.", "Mayor carga operativa."],
+        sel: "Ideal cuando se requiere control granular del sistema operativo y red.",
+        apa: "Armbrust et al. (2010); Red Hat, Inc. (2023); Chaparro Becerra (2025, pp. 157–160)."
+      },
+      service_paas: {
+        cat: "Modelo de Servicio",
+        title: "PaaS — Plataforma como Servicio",
+        desc: "Entorno gestionado con motores de ejecución, middleware, bases de datos y CI/CD para desplegar aplicaciones sin administrar servidores.",
+        pros: ["Acelera el despliegue (time-to-market).", "Automatiza escalado y parches del SO."],
+        cons: ["Menor control de bajo nivel.", "Posible dependencia del proveedor (vendor lock-in)."],
+        sel: "Óptimo para APIs, microservicios y plataformas de datos ágiles.",
+        apa: "Mell & Grance (2011); Microsoft (2024); Chaparro Becerra (2025, pp. 161–162)."
+      },
+      service_saas: {
+        cat: "Modelo de Servicio",
+        title: "SaaS — Software como Servicio",
+        desc: "Aplicaciones completas alojadas bajo arquitectura multitenant y consumidas vía navegador o API por suscripción.",
+        pros: ["Adopción inmediata sin mantenimiento técnico.", "Acceso ubicuo multiplataforma."],
+        cons: ["Personalización limitada.", "Dependencia total de la disponibilidad del proveedor."],
+        sel: "Adecuado para herramientas estandarizadas de productividad, CRM y ERP.",
+        apa: "Cusumano, M. (2010). Communications of the ACM, 53(4), 27–29; Chaparro Becerra (2025, pp. 163–164)."
+      },
+      deploy_public: {
+        cat: "Modelo de Implementación",
+        title: "Nube Pública (Public Cloud)",
+        desc: "Infraestructura propiedad de un proveedor externo disponible para múltiples organizaciones mediante Internet.",
+        pros: ["Cero CapEx inicial y elasticidad global.", "Acceso rápido a servicios avanzados de IA."],
+        cons: ["Menor control físico del hardware.", "Exige rigurosa gestión IAM y cifrado."],
+        sel: "Recomendado para cargas elásticas, analítica y servicios digitales abiertos.",
+        apa: "Mell & Grance (2011); Amazon Web Services (2024); Chaparro Becerra (2025, pp. 165–166)."
+      },
+      deploy_private: {
+        cat: "Modelo de Implementación",
+        title: "Nube Privada (Private Cloud)",
+        desc: "Entorno exclusivo para una sola organización, alojado on-premise o en centro de datos dedicado.",
+        pros: ["Máximo control, aislamiento y soberanía del dato.", "Rendimiento predecible single-tenant."],
+        cons: ["Alta inversión inicial (CapEx) y mantenimiento.", "Elasticidad limitada por hardware propio."],
+        sel: "Indicado para banca, gobierno o datos altamente regulados.",
+        apa: "Mell & Grance (2011); Sultan, N. (2010). IJIM, 30(2), 109–116; Chaparro Becerra (2025, p. 166)."
+      },
+      deploy_hybrid: {
+        cat: "Modelo de Implementación",
+        title: "Nube Híbrida (Hybrid Cloud)",
+        desc: "Composición de nube privada y pública unidas mediante enlaces seguros para portabilidad de datos y cargas.",
+        pros: ["Mantiene datos críticos en privado y escala picos en público.", "Transición gradual sin descartar activos locales."],
+        cons: ["Complejidad de red e interoperabilidad.", "Requiere VPN o enlaces dedicados."],
+        sel: "Equilibrio óptimo entre seguridad regulatoria y elasticidad.",
+        apa: "Mell & Grance (2011); Amazon Web Services (2024); Chaparro Becerra (2025, pp. 128, 167)."
+      },
+      deploy_community: {
+        cat: "Modelo de Implementación",
+        title: "Nube Comunitaria (Community Cloud)",
+        desc: "Infraestructura compartida por organizaciones con misión, requisitos de seguridad o normativas comunes.",
+        pros: ["Costos compartidos entre entidades afines.", "Cumplimiento normativo sectorial."],
+        cons: ["Gobernanza y acuerdos complejos.", "Menor escala que la nube pública."],
+        sel: "Ideal para consorcios universitarios, hospitalarios o estatales.",
+        apa: "ISO/IEC 22123-1 (2023); Mell & Grance (2011); Chaparro Becerra (2025, p. 167)."
+      },
+      comp_virtualization: {
+        cat: "Componente de Arquitectura",
+        title: "Virtualización e Hipervisores",
+        desc: "Desacopla el software del hardware físico mediante hipervisores (Tipo 1 y 2) y contenedores para ejecutar cargas aisladas.",
+        pros: ["Alta consolidación de servidores y migración en caliente.", "Snapshots y rápida recuperación."],
+        cons: ["Overhead si se sobrecompromete CPU/RAM.", "Requiere asegurar el hipervisor."],
+        sel: "Base fundamental de IaaS y nube privada.",
+        apa: "Barham, P. et al. (2003). Xen and the art of virtualization. ACM SIGOPS, 37(5), 164–177; Chaparro Becerra (2025, p. 168)."
+      },
+      comp_compute: {
+        cat: "Componente de Arquitectura",
+        title: "Computación Elástica y Serverless",
+        desc: "Instancias virtuales, orquestación de contenedores y funciones por eventos (FaaS) con autoescalado dinámico.",
+        pros: ["Ajuste automático ante picos de carga.", "Serverless cobra solo por ejecución efectiva."],
+        cons: ["Posibles arranques en frío (cold starts).", "Requiere alertas presupuestarias."],
+        sel: "Instancias fijas para cargas continuas; contenedores/Serverless para eventos.",
+        apa: "Dean, J., & Ghemawat, S. (2004); Chaparro Becerra (2025, pp. 168–169)."
+      },
+      comp_storage: {
+        cat: "Componente de Arquitectura",
+        title: "Almacenamiento Distribuido",
+        desc: "Almacenamiento de objetos (no estructurado), bloques (alto IOPS para BD) y sistemas de archivos en red.",
+        pros: ["Replicación automática y alta durabilidad.", "Políticas de ciclo de vida hacia archivo frío."],
+        cons: ["Costos por solicitudes API y egress.", "Objetos no aptos como disco de SO."],
+        sel: "Bloques para bases de datos; objetos para lagos de datos y respaldos.",
+        apa: "Ghemawat, S. et al. (2003). The Google file system; Chaparro Becerra (2025, pp. 132–146)."
+      },
+      comp_networking: {
+        cat: "Componente de Arquitectura",
+        title: "Redes Virtuales y Balanceo",
+        desc: "VPC/VNet, subredes públicas y privadas, balanceadores de carga, CDN y enlaces dedicados híbridos.",
+        pros: ["Segmentación lógica y aislamiento de datos.", "Distribución inteligente de tráfico."],
+        cons: ["Errores en ACL o rutas pueden aislar servicios.", "Enlaces dedicados elevan costo fijo."],
+        sel: "Ubicar bases de datos siempre en subredes privadas sin exposición directa.",
+        apa: "Jain, R., & Paul, S. (2013). IEEE Communications Magazine, 51(11), 24–31; Chaparro Becerra (2025, p. 169)."
+      },
+      comp_security: {
+        cat: "Componente de Arquitectura",
+        title: "Seguridad, IAM y Auditoría",
+        desc: "Gestión de identidades con mínimo privilegio y MFA, cifrado en tránsito y reposo, logs inmutables y planes DRP.",
+        pros: ["Trazabilidad completa de acciones.", "Protección criptográfica robusta."],
+        cons: ["Responsabilidad compartida: mala configuración genera brechas.", "Exige auditoría continua."],
+        sel: "Aplicar Security by Design desde el inicio en todo despliegue.",
+        apa: "Zissis, D., & Lekkas, D. (2012). Future Generation Computer Systems, 28(3), 583–592; Chaparro Becerra (2025, pp. 172–174)."
+      },
+      comp_bigdata_iot: {
+        cat: "Componente de Arquitectura",
+        title: "Ecosistemas IoT, Big Data e IA",
+        desc: "Brokers de telemetría, tuberías ETL, procesamiento masivo distribuido y entrenamiento de modelos predictivos.",
+        pros: ["Procesa millones de eventos sin clústeres propios.", "Habilita analítica predictiva."],
+        cons: ["Retos de interoperabilidad de protocolos.", "Requiere filtrado Edge en alta frecuencia."],
+        sel: "Indicado para soluciones que integran sensores físicos con analítica.",
+        apa: "Hashem et al. (2015). Information Systems, 47, 98–115; Chaparro Becerra (2025, pp. 150–152)."
+      }
+    };
+
+    document.addEventListener('click', function (e) {
+      const tabBtn = e.target.closest('[data-tab]');
+      if (tabBtn) {
+        const targetId = tabBtn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+        tabBtn.classList.add('active');
+        const targetSec = document.getElementById(targetId);
+        if (targetSec) targetSec.classList.add('active');
+        return;
+      }
+
+      const detailEl = e.target.closest('[data-detail]');
+      if (detailEl) {
+        const item = DATA[detailEl.getAttribute('data-detail')];
+        if (!item) return;
+        document.getElementById('modal-category').textContent = item.cat;
+        document.getElementById('modal-title').textContent = item.title;
+        document.getElementById('modal-body-content').innerHTML =
+          '<div class="modal-section"><h4>Descripción Técnica</h4><p>' + item.desc + '</p></div>' +
+          '<div class="modal-grid-2">' +
+            '<div class="box-pros"><h5>✅ Ventajas Principales</h5><ul class="modal-list">' + item.pros.map(p => '<li>' + p + '</li>').join('') + '</ul></div>' +
+            '<div class="box-cons"><h5>⚠️ Desventajas y Riesgos</h5><ul class="modal-list">' + item.cons.map(c => '<li>' + c + '</li>').join('') + '</ul></div>' +
+          '</div>' +
+          '<div class="modal-section"><h4>Criterio de Selección</h4><p>' + item.sel + '</p></div>' +
+          '<div class="apa-citation-box"><strong>Referencia:</strong> ' + item.apa + '</div>';
+        document.getElementById('detail-modal').classList.add('open');
+        return;
+      }
+
+      const modalBtn = e.target.closest('[data-modal]');
+      if (modalBtn) {
+        document.getElementById(modalBtn.getAttribute('data-modal')).classList.add('open');
+        return;
+      }
+
+      const closeBtn = e.target.closest('[data-close]');
+      if (closeBtn) {
+        document.getElementById(closeBtn.getAttribute('data-close')).classList.remove('open');
+        return;
+      }
+
+      if (e.target.classList.contains('modal-backdrop')) {
+        e.target.classList.remove('open');
+      }
+    });
+
+    function renderRecommendation() {
+      const lat = document.getElementById('sel-latency').value;
+      const comp = document.getElementById('sel-compliance').value;
+      const ctrl = document.getElementById('sel-control').value;
+      const work = document.getElementById('sel-workload').value;
+
+      let paradigm = "Arquitectura Híbrida (Edge + Cloud)";
+      if (lat === "realtime" && comp === "strict") paradigm = "Edge Computing + Nube Privada Local";
+      else if (lat === "standard" && comp === "flexible") paradigm = "Cloud Computing Centralizado";
+
+      let deploy = "Nube Híbrida (Privada + Pública)";
+      if (comp === "strict") deploy = "Nube Privada (Infraestructura Dedicada)";
+      else if (comp === "flexible" && lat === "standard") deploy = "Nube Pública (Pago por Uso)";
+
+      let service = ctrl === "infra" ? "IaaS (Infraestructura como Servicio)" : (ctrl === "app" ? "SaaS (Software como Servicio)" : "PaaS (Plataforma como Servicio)");
+
+      let comps = "Gateways Edge locales, colas de mensajería desacopladas, almacenamiento de objetos y motor analítico.";
+      if (work === "steady") comps = "Hipervisores dedicados, instancias reservadas, almacenamiento en bloques y redes privadas segmentadas.";
+      else if (work === "batch") comps = "Almacenamiento de objetos (Data Lake), procesamiento elástico por lotes y motores de IA.";
+
+      document.getElementById('rec-output').innerHTML =
+        '<span class="rec-badge">Arquitectura Recomendada</span>' +
+        '<div class="rec-title">' + paradigm + '</div>' +
+        '<ul class="rec-list">' +
+          '<li><strong>Modelo de Implementación:</strong> ' + deploy + '</li>' +
+          '<li><strong>Modelo de Servicio:</strong> ' + service + '</li>' +
+          '<li><strong>Componentes Clave:</strong> ' + comps + '</li>' +
+          '<li><strong>Seguridad Transversal:</strong> Cifrado en tránsito/reposo, IAM con mínimo privilegio y auditoría (Zissis &amp; Lekkas, 2012).</li>' +
+        '</ul>' +
+        '<div class="portfolio-bridge-note"><strong>Siguiente paso metodológico:</strong> La selección específica de proveedor y servicios se evalúa en el <em>Portafolio Digital Comparativo</em> mediante las 8 dimensiones técnicas.</div>';
+    }
+
+    ['sel-latency', 'sel-compliance', 'sel-control', 'sel-workload'].forEach(id => {
+      document.getElementById(id).addEventListener('change', renderRecommendation);
+    });
+    renderRecommendation();
+  </script>
+</body>
+</html>
