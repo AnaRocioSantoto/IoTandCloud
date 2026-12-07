@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio Digital: Cloud Computing, IoT y Análisis de Datos</title>
+  <style>
+    :root {
+      --bg-body: #eef2f6;
+      --bg-card: #ffffff;
+      --primary: #1ea7fd;
+      --primary-dark: #0284c7;
+      --accent: #f97316;
+      --accent-dark: #ea580c;
+      --accent-soft: #fff7ed;
+      --navy: #0a1936;
+      --navy-mid: #142b54;
+      --teal: #0d9488;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #dce4ee;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #e0f2fe 0%, #eef2f6 38%, #f8fafc 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ENCABEZADO INSTITUCIONAL */
+    .usta-header {
+      background: linear-gradient(135deg, #050d1f 0%, #0a1936 58%, #102854 100%);
+      color: #fff;
+      padding: 1.1rem 2rem;
+      border-bottom: 4px solid var(--accent);
+      box-shadow: 0 6px 20px rgba(5, 13, 31, 0.22);
+    }
+    .wrap-full { max-width: 1440px; margin: 0 auto; width: 100%; }
+    .header-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 1.15rem; }
+    .brand img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      background: rgba(255,255,255,0.06);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .brand h1 { color: #ffffff; font-size: 1.44rem; line-height: 1.2; letter-spacing: -0.01em; }
+    .brand h1 span { color: var(--primary); }
+    .brand p { font-size: 0.84rem; color: #cbd5e1; margin-top: 0.22rem; }
+    .brand strong { color: #fff; }
+    .header-badges { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .pill-tag {
+      background: rgba(249, 115, 22, 0.18);
+      border: 1px solid var(--accent);
+      color: #fed7aa;
+      padding: 0.34rem 0.85rem;
+      border-radius: 99px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .pill-blue {
+      background: rgba(30, 167, 253, 0.16);
+      border: 1px solid var(--primary);
+      color: #bae6fd;
+      padding: 0.34rem 0.85rem;
+      border-radius: 99px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* LAYOUT PRINCIPAL CON BARRA VERTICAL LATERAL */
+    .layout-grid {
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 2rem 2.5rem;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 1.7rem;
+      align-items: start;
+      flex: 1;
+    }
+
+    /* BARRA DE NAVEGACIÓN VERTICAL */
+    .sidebar-nav {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 16px;
+      padding: 1rem;
+      position: sticky;
+      top: 1.1rem;
+      box-shadow: 0 8px 24px rgba(10, 25, 54, 0.07);
+    }
+    .sidebar-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      padding: 0.2rem 0.45rem 0.65rem;
+      border-bottom: 2px solid var(--accent-soft);
+      margin-bottom: 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sidebar-title span {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 0.1rem 0.45rem;
+      border-radius: 99px;
+    }
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+    }
+    .nav-btn {
+      width: 100%;
+      background: #f8fafc;
+      color: var(--text);
+      border: 1px solid transparent;
+      padding: 0.58rem 0.82rem;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+    .nav-btn:hover {
+      background: var(--accent-soft);
+      color: var(--navy);
+      border-color: #fdba74;
+      transform: translateX(2px);
+    }
+    .nav-btn.active {
+      background: linear-gradient(135deg, #0a1936 0%, #152f61 100%);
+      color: #ffffff;
+      border-left: 4px solid var(--accent);
+      box-shadow: 0 4px 12px rgba(10, 25, 54, 0.18);
+    }
+    .num {
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 0.7rem;
+      padding: 0.12rem 0.42rem;
+      border-radius: 5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .nav-btn.active .num {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .sidebar-quick-link {
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed #cbd5e1;
+    }
+    .sidebar-quick-link a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+      color: var(--accent-dark);
+      border: 1px solid #fdba74;
+      padding: 0.58rem 0.75rem;
+      border-radius: 9px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+    .sidebar-quick-link a:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 4px 10px rgba(249, 115, 22, 0.25);
+    }
+
+    /* CONTENIDO DE CADA DIAPOSITIVA */
+    .content-area { min-width: 0; display: flex; flex-direction: column; }
+    .sec { display: none; }
+    .sec.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* BARRA DE NAVEGACIÓN TIPO PRESENTACIÓN */
+    .pres-bar {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-bottom: 3px solid var(--primary);
+      border-radius: 14px;
+      padding: 0.8rem 1.2rem;
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      box-shadow: 0 6px 18px rgba(10, 25, 54, 0.06);
+    }
+    .pres-btn {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      padding: 0.54rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.18s ease;
+    }
+    .pres-btn:hover:not(:disabled) {
+      background: var(--accent);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .pres-btn:disabled {
+      background: #cbd5e1;
+      color: #64748b;
+      cursor: not-allowed;
+    }
+    .pres-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .pres-status {
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .pres-dots {
+      display: flex;
+      gap: 0.35rem;
+      align-items: center;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      border: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .dot.active {
+      width: 28px;
+      border-radius: 99px;
+      background: var(--accent);
+    }
+
+    .sec-head { margin-bottom: 1.35rem; }
+    .kicker {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border: 1px solid #fed7aa;
+      padding: 0.22rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.38rem;
+    }
+    .sec-head h2 { font-size: 1.44rem; color: var(--navy); margin-bottom: 0.25rem; letter-spacing: -0.01em; }
+    .sec-head p { color: var(--muted); font-size: 0.92rem; }
+
+    /* SECCIÓN 1: PORTADA Y SUBPORTADA */
+    .cover-hero {
+      background: linear-gradient(135deg, #061024 0%, #0d2147 55%, #163366 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 2rem;
+      border-left: 6px solid var(--accent);
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.75rem;
+      margin-bottom: 1.45rem;
+      box-shadow: 0 12px 28px rgba(10, 25, 54, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+    .cover-hero h2 { font-size: 1.75rem; color: #ffffff; margin: 0.5rem 0 0.8rem; line-height: 1.25; }
+    .cover-hero h2 span { color: var(--primary); }
+    .cover-hero p { color: #e2e8f0; font-size: 0.93rem; margin-bottom: 1.2rem; }
+    .hero-chips { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+    .hero-chip {
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      color: #bae6fd;
+      font-weight: 600;
+    }
+    .meta-box {
+      background: rgba(6, 16, 36, 0.65);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px;
+      padding: 1.15rem;
+      font-size: 0.85rem;
+    }
+    .meta-box div { padding: 0.42rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .meta-box div:last-child { border-bottom: none; }
+    .meta-box strong { color: #fdba74; }
+
+    .subcover-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.45rem;
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      box-shadow: 0 4px 14px rgba(10, 25, 54, 0.04);
+    }
+    .sub-item {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 1.05rem;
+      border-top: 4px solid var(--primary);
+    }
+    .sub-item:nth-child(2) { border-top-color: var(--accent); background: #fffaf5; }
+    .sub-item:nth-child(3) { border-top-color: var(--teal); background: #f4fbfa; }
+    .icon-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.6rem;
+      background: #e0f2fe;
+      color: var(--primary-dark);
+    }
+    .sub-item:nth-child(2) .icon-circle { background: #ffedd5; color: var(--accent-dark); }
+    .sub-item:nth-child(3) .icon-circle { background: #ccfbf1; color: var(--teal); }
+    .sub-item h4 { color: var(--navy); font-size: 0.95rem; margin-bottom: 0.35rem; }
+    .sub-item p { font-size: 0.84rem; color: #475569; }
+
+    /* TARJETAS Y GRILLAS */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 1.35rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-bottom: 1.35rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.35rem; }
+
+    @media (max-width: 1100px) {
+      .layout-grid { grid-template-columns: 1fr; padding: 1.25rem; }
+      .sidebar-nav { position: static; }
+      .nav-list { display: grid; grid-template-columns: repeat(3, 1fr); }
+      .cover-hero, .subcover-card, .grid-2, .grid-3, .grid-4, .rec-specs { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-list { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 14px;
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(10, 25, 54, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover {
+      box-shadow: 0 8px 20px rgba(10, 25, 54, 0.08);
+    }
+    .card-head-icon {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.6rem;
+    }
+    .card-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ic-blue { background: #e0f2fe; color: #0284c7; }
+    .ic-orange { background: #ffedd5; color: #ea580c; }
+    .ic-teal { background: #ccfbf1; color: #0d9488; }
+    .ic-red { background: #fee2e2; color: #dc2626; }
+
+    .card h3 { color: var(--navy); font-size: 1.04rem; margin-bottom: 0.45rem; }
+    .card-head-icon h3 { margin-bottom: 0; }
+    .card p, .card li { font-size: 0.86rem; color: #334155; }
+    .card ul { padding-left: 1.15rem; }
+    .card li { margin-bottom: 0.35rem; }
+
+    /* GUÍA DE NAVEGACIÓN CORTA */
+    .guide-step {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 1.2rem 1rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(10, 25, 54, 0.04);
+    }
+    .guide-step:nth-child(even) { border-top-color: var(--accent); }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.65rem;
+    }
+    .guide-step:nth-child(even) .step-badge { background: var(--accent); }
+    .guide-step h4 { color: var(--navy); font-size: 0.95rem; margin-bottom: 0.35rem; }
+    .guide-step p { font-size: 0.82rem; color: #475569; }
+
+    /* BANNER CASO DE ESTUDIO */
+    .case-banner {
+      background: linear-gradient(135deg, #071329 0%, #112954 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 1.55rem;
+      border-left: 6px solid var(--accent);
+      margin-bottom: 1.4rem;
+      box-shadow: 0 8px 22px rgba(10, 25, 54, 0.12);
+    }
+    .case-banner h3 { color: #fdba74; font-size: 1.18rem; margin-bottom: 0.45rem; }
+    .case-banner p { color: #e2e8f0; font-size: 0.9rem; }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+      margin-top: 1.1rem;
+    }
+    @media (max-width: 768px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-box {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      border-radius: 10px;
+      padding: 0.75rem;
+      text-align: center;
+    }
+    .kpi-val { font-size: 1.08rem; font-weight: 700; color: #38bdf8; display: block; }
+    .kpi-lbl { font-size: 0.75rem; color: #cbd5e1; }
+
+    /* DIAGRAMAS SVG EN TARJETA */
+    .diagram-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 16px;
+      padding: 1.4rem;
+      margin-bottom: 1.4rem;
+      box-shadow: 0 6px 18px rgba(10, 25, 54, 0.05);
+    }
+    .diagram-card.problem-border { border-top-color: var(--danger); }
+    .diagram-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.4rem;
+    }
+    .diagram-card h3 { color: var(--navy); font-size: 1.1rem; }
+    .diagram-card p { font-size: 0.86rem; color: var(--muted); margin-bottom: 1rem; }
+    .badge-state {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 99px;
+    }
+    .state-asis { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .state-tobe { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 0.8rem;
+    }
+
+    /* BARRAS VISUALES EN LO SOBRESALIENTE */
+    .meter-group { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px dashed #e2e8f0; }
+    .meter-row { margin-bottom: 0.45rem; }
+    .meter-lbl { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 700; color: var(--navy); margin-bottom: 0.18rem; }
+    .meter-track { width: 100%; height: 7px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+    .meter-fill { height: 100%; border-radius: 99px; }
+
+    .badge-provider {
+      display: inline-block;
+      padding: 0.24rem 0.68rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+      color: #fff;
+    }
+    .bg-aws { background: #ea580c; }
+    .bg-azure { background: #0078d4; }
+    .bg-gcp { background: #0d9488; }
+    .bg-alt { background: #1e293b; }
+
+    /* TABLAS COMPARATIVAS */
+    .filter-bar { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .f-btn {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 0.42rem 0.82rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .f-btn:hover { border-color: var(--accent); }
+    .f-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .table-wrap {
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      margin-bottom: 1.35rem;
+      box-shadow: 0 4px 12px rgba(10, 25, 54, 0.04);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 820px; font-size: 0.84rem; }
+    th {
+      background: var(--navy);
+      color: #fff;
+      text-align: left;
+      padding: 0.85rem;
+      font-weight: 600;
+    }
+    th.th-aws { background: #1e1b4b; border-bottom: 3px solid var(--accent); }
+    th.th-azure { background: #0369a1; border-bottom: 3px solid #38bdf8; }
+    th.th-gcp { background: #0f766e; border-bottom: 3px solid #2dd4bf; }
+    td { padding: 0.8rem 0.85rem; border-bottom: 1px solid var(--border); vertical-align: top; color: #334155; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .dim-title { font-weight: 700; color: var(--navy); display: block; margin-bottom: 0.18rem; }
+    .svc-pill {
+      display: inline-block;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 0.79rem;
+      padding: 0.16rem 0.5rem;
+      border-radius: 5px;
+      margin: 0.1rem 0.15rem 0.1rem 0;
+    }
+
+    /* RECOMENDACIÓN ÚNICA */
+    .rec-hero {
+      background: linear-gradient(135deg, #071329, #10254b);
+      color: #fff;
+      border-radius: 16px;
+      padding: 1.55rem;
+      border-left: 6px solid var(--accent);
+      margin-bottom: 1.4rem;
+      box-shadow: 0 8px 22px rgba(10, 25, 54, 0.12);
+    }
+    .rec-hero h3 { color: var(--primary); font-size: 1.24rem; margin: 0.45rem 0 0.65rem; }
+    .rec-hero p { color: #e2e8f0; font-size: 0.9rem; margin-bottom: 1rem; }
+    .rec-specs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+    }
+    .spec-box {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 10px;
+      padding: 0.9rem;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+    }
+    .spec-box strong { color: #fdba74; display: block; margin-bottom: 0.25rem; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 0.66rem 1.2rem;
+      border-radius: 9px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.86rem;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
+      transition: all 0.18s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+    .apa-item { padding-left: 2rem; text-indent: -2rem; margin-bottom: 0.82rem; font-size: 0.86rem; color: #1e293b; }
+
+    /* FOOTER  */
+    .usta-footer {
+      background: #050d1f;
+      color: #cbd5e1;
+      padding: 1.15rem 2rem;
+      font-size: 0.8rem;
+      border-top: 3px solid var(--accent);
+    }
+    .footer-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .footer-ia {
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 4px solid var(--accent);
+      padding: 0.65rem 0.95rem;
+      border-radius: 0 8px 8px 0;
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+    .footer-ia strong { color: #fdba74; }
+    .footer-copy {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.78rem;
+    }
+    .footer-copy strong { color: #ffffff; }
+  </style>
+</head>
+<body>
+
+  <header class="usta-header">
+    <div class="wrap-full header-flex">
+      <div class="brand">
+        <img src="logosantoto.png" alt="Logo Universidad Santo Tomás" />
+        <div>
+          <h1>Actividad 3.1 <span>Portafolio Digital: Cloud Computing, IoT y Análisis de Datos</span></h1>
+          <p><strong>Ana Rocío León Lugo</strong> • Curso: Internet de las Cosas y Cloud Computing </p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="pill-blue">Docente: Mg. Wilson Fernando Valdez Solís</span>
+        <span class="pill-tag">Universidad Santo Tomás, Tunja</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout-grid">
+
+    <!-- BARRA DE NAVEGACIÓN VERTICAL -->
+    <aside class="sidebar-nav" aria-label="Menú vertical del portafolio">
+      <div class="sidebar-title">Contenido <span></span></div>
+      <nav class="nav-list">
+        <button type="button" class="nav-btn active" data-sec="sec-1"><span class="num">01</span> Portada y Subportada</button>
+        <button type="button" class="nav-btn" data-sec="sec-2"><span class="num">02</span> Guía de Navegación</button>
+        <button type="button" class="nav-btn" data-sec="sec-3"><span class="num">03</span> Organizador Gráfico</button>
+        <button type="button" class="nav-btn" data-sec="sec-4"><span class="num">04</span> Caso de estudio</button>
+        <button type="button" class="nav-btn" data-sec="sec-5"><span class="num">05</span> Proveedores de nube</button>
+        <button type="button" class="nav-btn" data-sec="sec-6"><span class="num">06</span> Ventajas competitivas de las nubes</button>
+        <button type="button" class="nav-btn" data-sec="sec-7"><span class="num">07</span> Tabla comparativa - Dimensiones</button>
+        <button type="button" class="nav-btn" data-sec="sec-8"><span class="num">08</span> Recomendación de solución al caso</button>
+        <button type="button" class="nav-btn" data-sec="sec-9"><span class="num">09</span> Referencias</button>
+      </nav>
+      <div class="sidebar-quick-link">
+        <a href="https://anarociosantoto.github.io/IoTandCloud/organizador3-1a.html" target="_blank" rel="noopener">
+          🔗 Abrir Organizador Gráfico ↗
+        </a>
+      </div>
+    </aside>
+
+    <!-- ÁREA DE CONTENIDO PRINCIPAL -->
+    <main class="content-area">
+
+      <!-- 01. PORTADA Y SUBPORTADA -->
+      <section id="sec-1" class="sec active">
+        <div class="cover-hero">
+          <div>
+            <span class="pill-tag">Portada Institucional </span>
+            <h2>Actividad 3.1. Portafolio Digital de Arquitecturas, Servicios y <span>Proveedores Cloud Computing</span></h2>
+            <p>Evaluación comparativa rigurosa de ecosistemas en la nube (AWS, Microsoft Azure, Google Cloud y nubes complementarias como OCI e IBM Cloud) aplicada al diseño 
+			de una arquitectura híbrida y multinube  para una entidad pública distrital de Bogotá.</p>
+            <div class="hero-chips">
+              <span class="hero-chip">NIST SP 800-145</span>
+              <span class="hero-chip">ISO/IEC 22123-1</span>
+              <span class="hero-chip">Edge + AWS + GCP</span>
+            </div>
+            <button type="button" class="btn-primary" data-sec="sec-2">Iniciar recorrido interactivo →</button>
+          </div>
+          <div class="meta-box">
+            <div><strong>Institución:</strong> Universidad Santo Tomás — Seccional Tunja</div>
+            <div><strong>Programa:</strong> Esp. en Gestión de Nuevas Tecnologías de las Telecomunicaciones</div>
+            <div><strong>Asignatura:</strong> Electiva - Internet de las Cosas y Cloud Computing</div>
+            <div><strong>Autora:</strong> Ana Rocío León Lugo</div>
+            <div><strong>Docente:</strong> Mg. Wilson Fernando Valdez Solís</div>
+            <div><strong>Fecha:</strong> 6 de Diciembre de 2026</div>
+          </div>
+        </div>
+
+        <div class="sec-head">
+          <span class="kicker">Subportada</span>
+          <h2>Propósito, Alcance Metodológico y Estructura modular</h2>
+        </div>
+        <div class="subcover-card">
+          <div class="sub-item">
+            <div class="icon-circle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            </div>
+            <h4>Propósito del Portafolio</h4>
+            <p>Establecer criterios técnicos y financieros objetivos para evaluar una solución IoT integrada a ecosistemas cloud para  consolidar una arquitectura 
+			híbrida-multinube que potencie la operación institucional.</p>
+          </div>
+          <div class="sub-item">
+            <div class="icon-circle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <h4>Caso de estudio</h4>
+            <p>Articula los fundamentos agnósticos (NIST SP 800-145, ISO/IEC 22123-1) con la realidad operativa de una entidad distrital en Bogotá que cuenta con una infraestructura multinube
+			(AWS en operación y GCP en Data Lakes).</p>
+          </div>
+          <div class="sub-item">
+            <div class="icon-circle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            </div>
+            <h4>Estructura</h4>
+            <p> Uso de un  organizador gráfico para la conceptualización de las soluciones en la nube, revisión de un  caso de estudio, mediante la revisión de las nubes AWS, GCP y Azure, 
+			estableciendo ventajas principales, servicios, matriz de 8 dimensiones y  solución arquitectónica.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. GUÍA DE NAVEGACIÓN (CORTA) -->
+      <section id="sec-2" class="sec">
+        <div class="sec-head">
+          <span class="kicker">Guía de Navegación</span>
+          <h2>Cómo Navegar este Portafolio</h2>
+          <p>Consulta el recurso en 4 pasos utilizando el menú lateral vertical o los controles de presentación inferiores (o teclas ← / →).</p>
+        </div>
+
+        <div class="grid-4">
+          <div class="guide-step">
+            <div class="step-badge">1</div>
+            <h4>Base y Caso (03–04)</h4>
+            <p>Revisa los modelos IaaS/PaaS/SaaS, abre el organizador interactivo y observa el caso de estudio.</p>
+          </div>
+          <div class="guide-step">
+            <div class="step-badge">2</div>
+            <h4>Ecosistemas (05–06)</h4>
+            <p>Identifica herramientas equivalentes en AWS, Azure, GCP, OCI e IBM Cloud y sus fortalezas clave.</p>
+          </div>
+          <div class="guide-step">
+            <div class="step-badge">3</div>
+            <h4>8 Dimensiones (07)</h4>
+            <p>Filtra la matriz comparativa para analizar cada dimensión técnica aplicada al ecosistema multinube.</p>
+          </div>
+          <div class="guide-step">
+            <div class="step-badge">4</div>
+            <h4>Solución y Fuentes (08–09)</h4>
+            <p>Explora la arquitectura multinube propuesta con su diagrama de capas y consulta las referencias utilizadas.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. ORGANIZADOR GRÁFICO -->
+      <section id="sec-3" class="sec">
+        <div class="sec-head">
+          <span class="kicker">Base Conceptual</span>
+          <h2>Organizador Gráfico: Paradigmas, Modelos IaaS/PaaS/SaaS y Componentes</h2>
+          <p>Síntesis estructural de los conceptos fundamentales de Cloud Computing que sirven como marco de referencia antes de analizar el caso distrital.</p>
+        </div>
+
+        <div class="card" style="background: linear-gradient(135deg, #071329, #142b54); color:#fff; margin-bottom:1.35rem; border-left: 6px solid var(--accent);">
+          <h3 style="color:var(--primary); font-size:1.16rem;">Acceso al Organizador Gráfico Interactivo Completo</h3>
+          <p style="color:#e2e8f0; margin-bottom:0.95rem;">Explora el recurso interactivo con las 5 características esenciales NIST, figuras arquitectónicas con fuente APA, tarjetas desplegables de ventajas/desventajas y orientador de modelos.</p>
+          <a href="https://anarociosantoto.github.io/IoTandCloud/organizador3-1a.html" target="_blank" rel="noopener" class="btn-primary">Abrir Organizador Gráfico Interactivo ↗</a>
+        </div>
+
+        <div class="grid-3">
+          <div class="card" style="border-top: 4px solid var(--primary);">
+            <div class="card-head-icon">
+              <div class="card-icon ic-blue">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              </div>
+              <h3>1. Paradigmas de Procesamiento</h3>
+            </div>
+            <ul>
+              <li><strong>Edge Computing:</strong> Procesamiento en el borde (&lt; 10 ms), filtrado local y operación autónoma sin enlace WAN (Shi et al., 2016).</li>
+              <li><strong>Cloud Computing:</strong> Procesamiento centralizado hiperescala con elasticidad masiva y analítica Big Data/IA (Mell &amp; Grance, 2011).</li>
+              <li><strong>Arquitectura Híbrida y Multinube:</strong> Combina control en sitio con los mejores servicios especializados de múltiples proveedores (Chaparro Becerra, 2025).</li>
+            </ul>
+          </div>
+          <div class="card" style="border-top: 4px solid var(--accent);">
+            <div class="card-head-icon">
+              <div class="card-icon ic-orange">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="5" rx="1"/><rect x="2" y="10" width="20" height="5" rx="1"/><rect x="2" y="17" width="20" height="5" rx="1"/></svg>
+              </div>
+              <h3>2. Modelos de Servicio e Implementación</h3>
+            </div>
+            <ul>
+              <li><strong>IaaS:</strong> Infraestructura virtualizada; cliente gestiona desde el sistema operativo hacia arriba.</li>
+              <li><strong>PaaS:</strong> Entorno gestionado con runtime y middleware; cliente enfocado en código y datos.</li>
+              <li><strong>SaaS:</strong> Software completo multitenant por suscripción.</li>
+              <li><strong>Implementación:</strong> Nube Pública, Nube Privada, Nube Híbrida y Nube Comunitaria (ISO/IEC 22123-1, 2023).</li>
+            </ul>
+          </div>
+          <div class="card" style="border-top: 4px solid var(--teal);">
+            <div class="card-head-icon">
+              <div class="card-icon ic-teal">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <h3>3. Componentes Arquitectónicos</h3>
+            </div>
+            <ul>
+              <li><strong>Virtualización e Hipervisores:</strong> Abstracción de hardware y contenedores.</li>
+              <li><strong>Computación Elástica y Serverless:</strong> Autoescalado y ejecución por eventos (FaaS).</li>
+              <li><strong>Almacenamiento Distribuido:</strong> Objetos, bloques y archivos con ciclo de vida.</li>
+              <li><strong>Redes Virtuales, Seguridad e IA:</strong> VPC/VNet, IAM con mínimo privilegio, cifrado y tuberías IoT/Big Data.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. CASO A ANALIZAR (CON GRÁFICO DE LA ARQUITECTURA DEL PROBLEMA AS-IS) -->
+      <section id="sec-4" class="sec">
+        <div class="sec-head">
+          <span class="kicker">Caso de estudio:</span>
+          <h2>Entidad Pública Distrital de Bogotá (Ecosistema Híbrido y Multinube)</h2>
+          <p>Diagnóstico visual de la arquitectura actual (As-Is) y requerimientos de integración para el ecosistema On-Premise + multinube.</p>
+        </div>
+
+        <div class="case-banner">
+          <h3>Evolución de Arquitectura Híbrida y Multinube ) con Telemetría IoT</h3>
+          <p>
+            Una <strong>entidad pública distrital de Bogotá</strong> opera actualmente un modelo híbrido y multinube donde: 
+			(1) su <strong>datacenter local on-premise
+			</strong> mantiene cargas heredadas críticas (Windows Server, Linux y bases de datos transaccionales con estricta soberanía); 
+			(2) <strong>Amazon Web Services (AWS)</strong> soporta la casi totalidad de los servicios productivos, portales ciudadanos, balanceo, WAF, colas y microservicios; 
+			y (3) <strong>Google Cloud Platform (GCP)</strong> aloja los <strong>Data Lakes institucionales</strong> y modelos de analítica avanzada. 
+			</p><p>
+			La entidad necesita integrar a este ecosistema una nueva red de <strong>350 gateways IoT</strong> distribuidos en 12 sedes críticas de Bogotá, garantizando respuesta 
+			local inmediata (&lt; 15 ms), ingestión elástica de picos de telemetría hacia AWS, sincronización privada de baja latencia con el Data Lake en GCP y 
+			contratación transparente bajo el <strong>Acuerdo Marco de Precios de Nube Pública V</strong>.
+          </p>
+          <div class="kpi-strip">
+            <div class="kpi-box"><span class="kpi-val">&lt; 15 ms</span><span class="kpi-lbl">Latencia local crítica (Edge)</span></div>
+            <div class="kpi-box"><span class="kpi-val">120.000 msg/min</span><span class="kpi-lbl">Ingesta pico de telemetría IoT</span></div>
+            <div class="kpi-box"><span class="kpi-val">99,95 %</span><span class="kpi-lbl">SLA disponibilidad exigido</span></div>
+            <div class="kpi-box"><span class="kpi-val">Multinube</span><span class="kpi-lbl">On-Premise + AWS + GCP</span></div>
+          </div>
+        </div>
+
+        <!-- ARQUITECTURA DEL PROBLEMA (ESTADO ACTUAL AS-IS) -->
+        <div class="diagram-card problem-border">
+          <div class="diagram-header">
+            <h3>⚠️ Diagrama de la Arquitectura del Problema (Estado Actual / As-Is)</h3>
+            <span class="badge-state state-asis">Diagnóstico • Cuellos de Botella y Desarticulación</span>
+          </div>
+          <p>Representación visual de las brechas técnicas actuales: gateways IoT aislados sin plano Edge unificado, transferencia batch por Internet público entre AWS y GCP con altos costos de egress y sobrecarga en servidores locales.</p>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 1160 430" width="100%" style="min-width:880px; display:block;" role="img" aria-label="Diagrama de la arquitectura del problema actual en la entidad distrital">
+              <defs>
+                <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+                </marker>
+                <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+                </marker>
+              </defs>
+
+              <!-- BLOQUE 1: 12 SEDES Y DATACENTER LOCAL -->
+              <rect x="14" y="18" width="275" height="335" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+              <rect x="14" y="18" width="275" height="36" rx="10" fill="#b91c1c" />
+              <text x="151" y="41" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">1. ENTORNO LOCAL (FRAGMENTADO)</text>
+
+              <rect x="28" y="68" width="247" height="122" rx="8" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5" />
+              <text x="151" y="88" text-anchor="middle" fill="#991b1b" font-size="11.5" font-weight="bold">12 Pisos • 350 Gateways IoT Aislados</text>
+              <text x="151" y="106" text-anchor="middle" fill="#334155" font-size="10.5">• Sin orquestación Edge centralizada</text>
+              <text x="151" y="123" text-anchor="middle" fill="#334155" font-size="10.5">• Pérdida de datos si cae enlace WAN</text>
+              <text x="151" y="140" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="bold">⚠ Latencia alta al depender de nube</text>
+              <text x="151" y="158" text-anchor="middle" fill="#64748b" font-size="9.5">Sin ingesta estructurada hacia AWS</text>
+
+              <rect x="28" y="206" width="247" height="132" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+              <text x="151" y="226" text-anchor="middle" fill="#0a1936" font-size="11.5" font-weight="bold">Datacenter On-Premise Distrital</text>
+              <text x="151" y="245" text-anchor="middle" fill="#334155" font-size="10.5">• Windows Server / Linux / SQL Local</text>
+              <text x="151" y="262" text-anchor="middle" fill="#dc2626" font-size="10.5" font-weight="bold">⚠ Picos CPU 92% (Saturación física)</text>
+              <text x="151" y="279" text-anchor="middle" fill="#334155" font-size="10.5">• Administración manual sin plano único</text>
+              <text x="151" y="298" text-anchor="middle" fill="#64748b" font-size="9.5">Sin replicación geográfica automatizada</text>
+
+              <!-- BLOQUE 2: AWS OPERATIVO ACTUAL -->
+              <rect x="330" y="18" width="310" height="335" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2" />
+              <rect x="330" y="18" width="310" height="36" rx="10" fill="#ea580c" />
+              <text x="485" y="41" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">2. AWS • PRODUCCIÓN ACTUAL</text>
+
+              <rect x="345" y="68" width="280" height="122" rx="8" fill="#ffffff" stroke="#fdba74" stroke-width="1.5" />
+              <text x="485" y="88" text-anchor="middle" fill="#9a3412" font-size="11.5" font-weight="bold">Portales, Microservicios y Colas</text>
+              <text x="485" y="107" text-anchor="middle" fill="#1e293b" font-size="10.5">• EC2, EKS, RDS, S3, ALB, WAF, SQS</text>
+              <text x="485" y="125" text-anchor="middle" fill="#1e293b" font-size="10.5">• Opera casi toda la carga productiva</text>
+              <text x="485" y="145" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="bold">⚠ Falta capa IoT Core + Greengrass</text>
+              <text x="485" y="162" text-anchor="middle" fill="#64748b" font-size="9.5">Para absorber 120.000 msg/min pico</text>
+
+              <rect x="345" y="206" width="280" height="132" rx="8" fill="#ffffff" stroke="#fdba74" stroke-width="1.5" />
+              <text x="485" y="226" text-anchor="middle" fill="#9a3412" font-size="11.5" font-weight="bold">Extracción Manual / Batch de Datos</text>
+              <text x="485" y="245" text-anchor="middle" fill="#1e293b" font-size="10.5">• Scripts programados hacia exterior</text>
+              <text x="485" y="263" text-anchor="middle" fill="#dc2626" font-size="10.5" font-weight="bold">⚠ Alto costo de salida (Egress Internet)</text>
+              <text x="485" y="281" text-anchor="middle" fill="#334155" font-size="10.5">• Latencia y demora en disponibilidad</text>
+              <text x="485" y="299" text-anchor="middle" fill="#64748b" font-size="9.5">Sin túnel BGP privado entre nubes</text>
+
+              <!-- ZONA CRÍTICA DE INTERCONEXIÓN DEFICIENTE -->
+              <rect x="665" y="95" width="150" height="185" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4" />
+              <text x="740" y="122" text-anchor="middle" fill="#b91c1c" font-size="11" font-weight="bold">BRECHA CRÍTICA</text>
+              <text x="740" y="138" text-anchor="middle" fill="#b91c1c" font-size="11" font-weight="bold">DE INTEGRACIÓN</text>
+              <line x1="680" y1="150" x2="800" y2="150" stroke="#fca5a5" stroke-width="1.5" />
+              <text x="740" y="172" text-anchor="middle" fill="#1e293b" font-size="10" font-weight="bold">Tránsito por</text>
+              <text x="740" y="186" text-anchor="middle" fill="#1e293b" font-size="10" font-weight="bold">Internet Público</text>
+              <text x="740" y="210" text-anchor="middle" fill="#dc2626" font-size="9.5">• Sobrecosto Egress</text>
+              <text x="740" y="226" text-anchor="middle" fill="#dc2626" font-size="9.5">• Procesos Batch</text>
+              <text x="740" y="242" text-anchor="middle" fill="#dc2626" font-size="9.5">• Riesgo de latencia</text>
+
+              <!-- BLOQUE 3: GCP DATA LAKE ACTUAL -->
+              <rect x="840" y="18" width="306" height="335" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2" />
+              <rect x="840" y="18" width="306" height="36" rx="10" fill="#0d9488" />
+              <text x="993" y="41" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">3. GCP • DATA LAKE SUBUTILIZADO</text>
+
+              <rect x="855" y="68" width="276" height="270" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.5" />
+              <text x="993" y="92" text-anchor="middle" fill="#0f766e" font-size="11.5" font-weight="bold">Repositorio Analítico Institucional</text>
+              <text x="993" y="114" text-anchor="middle" fill="#1e293b" font-size="10.5">• Cloud Storage + BigQuery activos</text>
+              <text x="993" y="133" text-anchor="middle" fill="#1e293b" font-size="10.5">• Capacidad analítica instalada</text>
+              <line x1="875" y1="152" x2="1110" y2="152" stroke="#cbd5e1" stroke-width="1.2" />
+              <text x="993" y="176" text-anchor="middle" fill="#dc2626" font-size="10.5" font-weight="bold">⚠ No recibe telemetría IoT en flujo</text>
+              <text x="993" y="196" text-anchor="middle" fill="#334155" font-size="10.5">• Falta ingesta streaming (Dataflow)</text>
+              <text x="993" y="216" text-anchor="middle" fill="#334155" font-size="10.5">• Modelos predictivos (Vertex AI)</text>
+              <text x="993" y="234" text-anchor="middle" fill="#334155" font-size="10.5">  sin alimentación continua</text>
+              <text x="993" y="264" text-anchor="middle" fill="#0f766e" font-size="10" font-weight="bold">Oportunidad: Integrar sin migrar</text>
+              <text x="993" y="280" text-anchor="middle" fill="#0f766e" font-size="10" font-weight="bold">ni duplicar plataformas</text>
+
+              <!-- FLECHAS PROBLEMA -->
+              <line x1="275" y1="128" x2="325" y2="128" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arrowRed)" />
+              <line x1="275" y1="272" x2="325" y2="272" stroke="#64748b" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrowGray)" />
+              <line x1="640" y1="190" x2="660" y2="190" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arrowRed)" />
+              <line x1="815" y1="190" x2="835" y2="190" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arrowRed)" />
+
+              <!-- BANNER INFERIOR DEL PROBLEMA -->
+              <rect x="14" y="368" width="1132" height="48" rx="9" fill="#450a0a" stroke="#dc2626" stroke-width="1.5" />
+              <text x="580" y="397" text-anchor="middle" fill="#fecaca" font-size="11.2" font-weight="bold">
+                SÍNTESIS DEL PROBLEMA: Silos de datos IoT + Sobrecarga on-premise (92% CPU) + Enlace público costoso entre AWS y GCP + Gobierno FinOps fragmentado
+              </text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card" style="border-top: 4px solid var(--accent);">
+            <div class="card-head-icon">
+              <div class="card-icon ic-red">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <h3>Problemática Operativa (As-Is)</h3>
+            </div>
+            <ul>
+              <li><strong>Integración fraccionada entre nubes:</strong> La transferencia de datos entre aplicaciones productivas en AWS y el Data Lake en GCP 
+			  depende de procesos batch sobre Internet público con altos costos de egress.</li>
+              <li><strong>Silos de telemetría en las 12 sedes:</strong> Los 350 gateways IoT carecen de un plano unificado de ingesta hacia AWS y alimentación 
+			  analítica hacia GCP.</li>
+              <li><strong>Presión presupuestal pública:</strong> Necesidad de optimizar consumo FinOps bajo el AMP Nube Pública V sin duplicar infraestructura.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="border-top: 4px solid var(--primary);">
+            <div class="card-head-icon">
+              <div class="card-icon ic-blue">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </div>
+              <h3>Requerimientos Técnicos y Normativos</h3>
+            </div>
+            <ul>
+              <li><strong>Interconexión privada multinube:</strong> Enlace privado dedicado de alta velocidad entre AWS y GCP (<em>AWS Interconnect – multicloud 
+			  / Cross-Cloud Interconnect</em>) y túnel VPN/Direct Connect local.</li>
+              <li><strong>Arquitectura Edge-to-Cloud:</strong> Filtrado local en gateways (&lt; 15 ms), ingesta desacoplada en AWS y analítica masiva en GCP.</li>
+              <li><strong>Seguridad estatal:</strong> Cifrado MACsec/TLS 1.3, KMS por nube, federación IAM y auditoría centralizada.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="border-top: 4px solid var(--teal);">
+            <div class="card-head-icon">
+              <div class="card-icon ic-teal">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+              <h3>Criterios de Decisión</h3>
+            </div>
+            <ul>
+              <li><strong>Continuidad operativa sin disrupción:</strong> Aprovechar el conocimiento técnico instalado en AWS (operación) y GCP (datos), evitando migraciones forzadas.</li>
+              <li><strong>Especialización "Best-of-Breed":</strong> Usar cada nube en su mayor fortaleza (AWS para operación/IoT y GCP para Data Lakes/BigQuery/IA).</li>
+              <li><strong>Portabilidad:</strong> Estandarizar despliegues con Terraform y contenedores para evitar vendor lock-in.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. PROVEEDORES: SIMILITUDES, DIFERENCIAS, HERRAMIENTAS PRINCIPALES Y OTRAS NUBES -->
+      <section id="sec-5" class="sec">
+        <div class="sec-head">
+          <span class="kicker">Evaluación de Ecosistemas Cloud</span>
+          <h2>Proveedores Cloud: Similitudes, Diferencias y Catálogo de Herramientas</h2>
+          <p>Contraste estructural y mapa de servicios vigentes (diciembre de 2026) de AWS, Microsoft Azure y Google Cloud, más alternativas complementarias (OCI e IBM Cloud).</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="border-top: 4px solid var(--primary);">
+            <div class="card-head-icon">
+              <div class="card-icon ic-blue">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <h3>Similitudes Estructurales (Convergencia)</h3>
+            </div>
+            <ul>
+              <li><strong>Estándar NIST SP 800-145:</strong> Los tres garantizan autoservicio bajo demanda, acceso amplio en red, pooling multitenant, elasticidad rápida y servicio medido.</li>
+              <li><strong>Paridad funcional IaaS/PaaS/SaaS:</strong> Disponen de servicios equivalentes en cómputo virtual, contenedores Kubernetes, Serverless, almacenamiento de objetos y analítica.</li>
+              <li><strong>Topología de alta disponibilidad:</strong> Regiones geográficas aisladas con múltiples Zonas de Disponibilidad (AZ) interconectadas por fibra redundante.</li>
+              <li><strong>Responsabilidad compartida:</strong> Seguridad <em>de</em> la nube a cargo del proveedor y seguridad <em>en</em> la nube (IAM, cifrado, redes) bajo control de la entidad.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="border-top: 4px solid var(--accent);">
+            <div class="card-head-icon">
+              <div class="card-icon ic-orange">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+              </div>
+              <h3>Diferencias Arquitectónicas y de Enfoque</h3>
+            </div>
+            <ul>
+              <li><strong>Especialización por carga:</strong> AWS lidera en amplitud de servicios operativos, cómputo e IoT Edge; GCP destaca en ingeniería de datos, BigQuery e IA; Microsoft Azure sobresale en integración corporativa con Windows/Active Directory.</li>
+              <li><strong>Diseño de red e interconexión:</strong> GCP opera con VPC globales nativas sobre red submarina propia; AWS y Azure usan VPC/VNet regionales. AWS y GCP cuentan con interconexión multinube nativa administrada con BGP y cifrado MACsec.</li>
+              <li><strong>Estrategia de precios:</strong> GCP aplica descuentos automáticos por uso sostenido; AWS optimiza cargas continuas con Savings Plans y uso de  Graviton; Azure potencia ahorro en licencias Windows/SQL mediante Hybrid Benefit.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- MAPA DE SERVICIOS PRINCIPALES -->
+        <div class="sec-head" style="margin-top:0.5rem;">
+          <span class="kicker">Catálogo Comparativo Vigente (Diciembre 2026)</span>
+          <h2>Mapa de Herramientas Principales por Categoría Funcional</h2>
+          <p>Equivalencias directas entre los tres proveedores hiperescala evaluados para el despliegue de la entidad distrital.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:22%;">Categoría de Servicio</th>
+                <th class="th-aws" style="width:26%;">AWS</th>
+                <th class="th-azure" style="width:26%;">Microsoft Azure</th>
+                <th class="th-gcp" style="width:26%;">Google Cloud (GCP)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="dim-title">Cómputo (Máquinas Virtuales)</span></td>
+                <td><span class="svc-pill">Amazon EC2</span></td>
+                <td><span class="svc-pill">Azure Virtual Machines</span></td>
+                <td><span class="svc-pill">Compute Engine</span></td>
+              </tr>
+              <tr>
+                <td><span class="dim-title">Almacenamiento de Objetos</span></td>
+                <td><span class="svc-pill">Amazon S3</span></td>
+                <td><span class="svc-pill">Azure Blob Storage</span></td>
+                <td><span class="svc-pill">Cloud Storage</span></td>
+              </tr>
+              <tr>
+                <td><span class="dim-title">Bases de Datos y Analítica</span></td>
+                <td><span class="svc-pill">Amazon RDS</span> <span class="svc-pill">Amazon Redshift</span></td>
+                <td><span class="svc-pill">Azure SQL Database</span> <span class="svc-pill">Microsoft Fabric</span></td>
+                <td><span class="svc-pill">Cloud SQL</span> <span class="svc-pill">BigQuery</span></td>
+              </tr>
+              <tr>
+                <td><span class="dim-title">Plataforma para Apps (PaaS)</span></td>
+                <td><span class="svc-pill">AWS Elastic Beanstalk</span></td>
+                <td><span class="svc-pill">Azure App Service</span></td>
+                <td><span class="svc-pill">App Engine</span></td>
+              </tr>
+              <tr>
+                <td><span class="dim-title">Funciones sin Servidor (FaaS)</span></td>
+                <td><span class="svc-pill">AWS Lambda</span></td>
+                <td><span class="svc-pill">Azure Functions</span></td>
+                <td><span class="svc-pill">Cloud Run functions</span></td>
+              </tr>
+              <tr>
+                <td><span class="dim-title">Identidad y Accesos (IAM)</span></td>
+                <td><span class="svc-pill">AWS IAM</span></td>
+                <td><span class="svc-pill">Microsoft Entra ID</span></td>
+                <td><span class="svc-pill">Cloud IAM</span></td>
+              </tr>
+              <tr>
+                <td><span class="dim-title">Monitoreo y Auditoría</span></td>
+                <td><span class="svc-pill">Amazon CloudWatch</span> <span class="svc-pill">AWS CloudTrail</span></td>
+                <td><span class="svc-pill">Azure Monitor</span></td>
+                <td><span class="svc-pill">Cloud Monitoring</span> <span class="svc-pill">Cloud Audit Logs</span></td>
+              </tr>
+              <tr>
+                <td><span class="dim-title">Distribución (CDN)</span></td>
+                <td><span class="svc-pill">Amazon CloudFront</span></td>
+                <td><span class="svc-pill">Azure Front Door</span></td>
+                <td><span class="svc-pill">Cloud CDN</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- OTRAS NUBES CON HERRAMIENTAS RELEVANTES -->
+        <div class="sec-head">
+          <span class="kicker">Ecosistemas Complementarios</span>
+          <h2>Otras Nubes Relevantes con Herramientas Aplicables al Sector Público</h2>
+        </div>
+        <div class="grid-2">
+          <div class="card" style="border-left: 5px solid #dc2626;">
+            <span class="badge-provider bg-alt">Oracle Cloud Infrastructure (OCI)</span>
+            <h3>Especialización en Bases de Datos Empresariales y Región Local</h3>
+            <p>Cuenta con región cloud dedicada en Colombia (Bogotá), lo que favorece requisitos estrictos de residencia local de datos. Sus herramientas clave incluyen <strong>OCI Compute</strong>, <strong>OCI Object Storage</strong>, <strong>Oracle Autonomous Database</strong>, <strong>OCI Functions</strong>, <strong>OCI IAM</strong> y <strong>FastConnect</strong>, destacándose en cargas transaccionales Oracle críticas y baja latencia local.</p>
+          </div>
+          <div class="card" style="border-left: 5px solid #1d4ed8;">
+            <span class="badge-provider bg-alt">IBM Cloud</span>
+            <h3>Nube Híbrida Regulada y Contenedores Empresariales (Red Hat)</h3>
+            <p>Orientada a sectores altamente regulados (gobierno y banca) mediante computación confidencial y entornos híbridos basados en <strong>Red Hat OpenShift on IBM Cloud</strong>, <strong>IBM Cloud Virtual Servers</strong>, <strong>IBM Cloud Object Storage</strong>, <strong>IBM Cloud Code Engine</strong>, <strong>IBM Watsonx</strong> e <strong>IBM Cloud Security and Compliance Center</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. LO SOBRESALIENTE DE AWS, AZURE Y GCP  -->
+      <section id="sec-6" class="sec">
+        <div class="sec-head">
+          <span class="kicker">Ventajas Competitivas </span>
+          <h2>Amazon AWS, Microsoft Azure y Google Cloud GCP</h2>
+          <p>Fortalezas tecnológicas distintivas y perfil de madurez por dominio que justifican la estrategia multinube </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card" style="border-top: 5px solid var(--accent);">
+            <span class="badge-provider bg-aws">Amazon Web Services (AWS)</span>
+            <h3>Fortalezas Sobresalientes (Núcleo Operativo)</h3>
+            <ul>
+              <li><strong>Amplitud y madurez operacional:</strong> Más de 200 servicios integrados (EC2, S3, Lambda, RDS, EKS, SQS, ALB, WAF) para misión crítica.</li>
+              <li><strong>Ecosistema IoT Edge robusto:</strong> <strong>AWS IoT Core</strong> y <strong>AWS IoT Greengrass</strong> ejecutan reglas locales y buffer offline en gateways.</li>
+              <li><strong>Eficiencia de cómputo propio:</strong> Procesadores <strong>AWS Graviton (ARM)</strong> con mejora de precio-rendimiento hasta en un 40%.</li>
+              <li><strong>Gobierno y auditoría:</strong> <strong>AWS Organizations</strong>, <strong>IAM</strong> y <strong>CloudTrail</strong> garantizan trazabilidad en entidades públicas.</li>
+            </ul>
+            <div class="meter-group">
+              <div class="meter-row">
+                <div class="meter-lbl"><span>Catálogo Operativo e IoT Edge</span><span>98%</span></div>
+                <div class="meter-track"><div class="meter-fill" style="width:98%; background:#ea580c;"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-lbl"><span>Seguridad Perimetral y Redes</span><span>96%</span></div>
+                <div class="meter-track"><div class="meter-fill" style="width:96%; background:#f97316;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="border-top: 5px solid #0078d4;">
+            <span class="badge-provider bg-azure">Microsoft Azure</span>
+            <h3>Fortalezas Sobresalientes (Referente Corporativo)</h3>
+            <ul>
+              <li><strong>Integración nativa Microsoft:</strong> Interoperabilidad directa con Active Directory (<strong>Microsoft Entra ID</strong>), Windows Server, SQL Server y M365.</li>
+              <li><strong>Plano de control híbrido:</strong> <strong>Azure Arc</strong> gobierna servidores on-premise y clústeres Kubernetes desde un portal unificado.</li>
+              <li><strong>Optimización de licenciamiento:</strong> <strong>Azure Hybrid Benefit</strong> reduce costos en entornos centrados en Windows/SQL Server.</li>
+              <li><strong>Cumplimiento normativo:</strong> Amplio portafolio de certificaciones ISO/IEC, SOC y marcos de privacidad sectorial.</li>
+            </ul>
+            <div class="meter-group">
+              <div class="meter-row">
+                <div class="meter-lbl"><span>Integración Legado Windows / AD</span><span>98%</span></div>
+                <div class="meter-track"><div class="meter-fill" style="width:98%; background:#0078d4;"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-lbl"><span>Gobierno Híbrido (Azure Arc)</span><span>95%</span></div>
+                <div class="meter-track"><div class="meter-fill" style="width:95%; background:#38bdf8;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="border-top: 5px solid #0d9488;">
+            <span class="badge-provider bg-gcp">Google Cloud Platform (GCP)</span>
+            <h3>Fortalezas Sobresalientes (Núcleo Data Lake e IA)</h3>
+            <ul>
+              <li><strong>Liderazgo en Data Lakes y analítica:</strong> <strong>Cloud Storage</strong> + <strong>BigQuery</strong> + <strong>Dataflow</strong> procesan petabytes sin administrar servidores.</li>
+              <li><strong>Excelencia en Kubernetes:</strong> <strong>Google Kubernetes Engine (GKE)</strong> y <strong>Cloud Run functions</strong> automatizan microservicios analíticos.</li>
+              <li><strong>Red global privada de fibra:</strong> Backbone submarino propio con VPC global e interconexión directa con AWS.</li>
+              <li><strong>Inteligencia Artificial aplicada:</strong> <strong>Vertex AI</strong> y modelos <strong>Gemini</strong> integrados nativamente sobre BigQuery.</li>
+            </ul>
+            <div class="meter-group">
+              <div class="meter-row">
+                <div class="meter-lbl"><span>Data Lakes, BigQuery y Streaming</span><span>99%</span></div>
+                <div class="meter-track"><div class="meter-fill" style="width:99%; background:#0d9488;"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-lbl"><span>Contenedores (GKE) e IA Aplicada</span><span>96%</span></div>
+                <div class="meter-track"><div class="meter-fill" style="width:96%; background:#14b8a6;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. 8 DIMENSIONES: TABLA COMPARATIVA CON ANÁLISIS -->
+      <section id="sec-7" class="sec">
+        <div class="sec-head">
+          <span class="kicker">Evaluación Técnica Multicriterio</span>
+          <h2>Comparativa en 8 Dimensiones con Análisis Crítico</h2>
+          <p>Filtra por dimensión para evaluar punto a punto cómo responden los proveedores a la arquitectura híbrida y multinube (AWS + GCP) de la entidad distrital.</p>
+        </div>
+
+        <div class="filter-bar" id="dim-filters">
+          <button type="button" class="f-btn active" data-dim="all">Todas las dimensiones (8)</button>
+          <button type="button" class="f-btn" data-dim="1">1. Infraestructura</button>
+          <button type="button" class="f-btn" data-dim="2">2. Cómputo</button>
+          <button type="button" class="f-btn" data-dim="3">3. Almacenamiento</button>
+          <button type="button" class="f-btn" data-dim="4">4. Redes</button>
+          <button type="button" class="f-btn" data-dim="5">5. Seguridad</button>
+          <button type="button" class="f-btn" data-dim="6">6. Gestión</button>
+          <button type="button" class="f-btn" data-dim="7">7. Precios</button>
+          <button type="button" class="f-btn" data-dim="8">8. Innovación</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:15%;">Dimensión</th>
+                <th class="th-aws" style="width:20%;">AWS</th>
+                <th class="th-azure" style="width:20%;">Microsoft Azure</th>
+                <th class="th-gcp" style="width:20%;">Google Cloud (GCP)</th>
+                <th style="width:25%;">Análisis Técnico aplicado al Caso de Estudio</th>
+              </tr>
+            </thead>
+            <tbody id="dim-tbody">
+              <tr data-row="1">
+                <td><span class="dim-title">1. Infraestructura Global</span>Regiones, AZ y Edge</td>
+                <td>+34 Regiones y +108 AZ; Local Zones (incluyendo Bogotá) y AWS Outposts para borde físico.</td>
+                <td>+60 Regiones con pares regionales para continuidad geográfica y Azure Stack HCI.</td>
+                <td>+40 Regiones y +121 Zonas interconectadas por cables submarinos propios de baja latencia.</td>
+                <td>AWS Local Zone en Bogotá y regiones us-east garantizan baja latencia para portales ciudadanos, mientras GCP respalda el Data Lake en regiones de alta disponibilidad.</td>
+              </tr>
+              <tr data-row="2">
+                <td><span class="dim-title">2. Cómputo y Escalado</span>VMs, Contenedores, FaaS</td>
+                <td>Amazon EC2, Amazon EKS/ECS y AWS Lambda para ejecución orientada a eventos.</td>
+                <td>Azure Virtual Machines, Azure Kubernetes Service (AKS), App Service y Azure Functions.</td>
+                <td>Compute Engine, Google Kubernetes Engine (GKE), App Engine y Cloud Run functions.</td>
+                <td>AWS ejecuta los microservicios operativos (EKS/EC2) y absorbe picos IoT de 120.000 msg/min con AWS Lambda; GCP ejecuta pipelines analíticos en Dataflow y Cloud Run.</td>
+              </tr>
+              <tr data-row="3">
+                <td><span class="dim-title">3. Almacenamiento</span>Objetos, Bloques, Archivos</td>
+                <td>Amazon S3 (Intelligent-Tiering, 11 nueves de durabilidad), EBS y EFS.</td>
+                <td>Azure Blob Storage (Hot/Cool/Archive), Managed Disks y Azure Files (SMB nativo).</td>
+                <td>Cloud Storage (Standard/Nearline/Coldline/Archive), Persistent Disk y Filestore.</td>
+                <td>Amazon S3 soporta los activos operativos y staging inicial, mientras Cloud Storage en GCP estructura las zonas Raw/Curated del Data Lake analítico con tiering automático.</td>
+              </tr>
+              <tr data-row="4">
+                <td><span class="dim-title">4. Redes y Conectividad</span>VPC, Balanceo, CDN</td>
+                <td>Amazon VPC, Elastic Load Balancing (ALB/NLB), AWS Direct Connect y Amazon CloudFront.</td>
+                <td>Azure Virtual Network (VNet), Application Gateway, ExpressRoute y Azure Front Door.</td>
+                <td>VPC global nativa, Cloud Load Balancing Anycast, Cloud Interconnect y Cloud CDN.</td>
+                <td><strong>Clave multinube:</strong> <em>AWS Interconnect – multicloud / Cross-Cloud Interconnect</em> une privadamente las VPC de AWS y GCP vía BGP con cifrado MACsec, eliminando exposición a Internet.</td>
+              </tr>
+              <tr data-row="5">
+                <td><span class="dim-title">5. Seguridad e Identidad</span>IAM, Cifrado, Cumplimiento</td>
+                <td>AWS IAM, AWS KMS, GuardDuty, AWS WAF, Shield y AWS CloudTrail.</td>
+                <td>Microsoft Entra ID, Azure Key Vault, Defender for Cloud, Sentinel y WAF.</td>
+                <td>Cloud IAM, Cloud KMS, Security Command Center, Cloud Audit Logs y BeyondCorp.</td>
+                <td>Protección perimetral con AWS WAF + CloudFront en aplicaciones ciudadanas, federación de identidades con IAM en ambas nubes y cifrado KMS independiente por dominio.</td>
+              </tr>
+              <tr data-row="6">
+                <td><span class="dim-title">6. Gestión y Observabilidad</span>IaC, Monitoreo, Híbrido</td>
+                <td>CloudFormation, CDK, Amazon CloudWatch, Systems Manager y AWS Config.</td>
+                <td>Bicep / ARM, Azure Monitor, Azure Policy y Azure Arc para entornos híbridos.</td>
+                <td>Deployment Manager, Cloud Monitoring, Cloud Audit Logs y GKE Enterprise.</td>
+                <td>Systems Manager administra instancias híbridas (on-premise + AWS), CloudWatch y Cloud Monitoring supervisan cada dominio y Terraform unifica el aprovisionamiento multinube.</td>
+              </tr>
+              <tr data-row="7">
+                <td><span class="dim-title">7. Modelo de Precios</span>FinOps y Descuentos</td>
+                <td>Pago por uso, Savings Plans, Reserved Instances (hasta 72% dto.) y Spot.</td>
+                <td>Pago por uso, Azure Reservations, Spot VMs y Azure Hybrid Benefit.</td>
+                <td>Pago por segundo, descuentos automáticos por uso sostenido (SUD) y Committed Use.</td>
+                <td>La interconexión privada AWS–GCP reduce hasta en 50% los costos de egress frente a Internet público, sumado a Savings Plans en AWS y descuentos automáticos en GCP.</td>
+              </tr>
+              <tr data-row="8">
+                <td><span class="dim-title">8. Innovación, Big Data e IA</span>Analítica, ML, IoT</td>
+                <td>AWS IoT Core, Greengrass, Kinesis, Redshift, SageMaker y Bedrock.</td>
+                <td>Azure IoT Hub, IoT Edge, Microsoft Fabric, Azure SQL Database y Azure OpenAI.</td>
+                <td>Pub/Sub, Dataflow, BigQuery, Cloud SQL, Vertex AI y modelos Gemini.</td>
+                <td>Combinación óptima: <strong>AWS IoT Core + Greengrass</strong> gestiona los 350 gateways (&lt;15 ms) y alimenta hacia GCP el Data Lake en <strong>BigQuery + Vertex AI</strong> para analítica predictiva.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 08. RECOMENDACIÓN ÚNICA Y DIAGRAMA DE ARQUITECTURA MULTINUBE (TO-BE) -->
+      <section id="sec-8" class="sec">
+        <div class="sec-head">
+          <span class="kicker">Propuesta Caso de Estudio</span>
+          <h2>Recomendación Arquitectónica: Estrategia Híbrida y Multinube (AWS + GCP)</h2>
+          <p>Solución técnica única (To-Be) que resuelve cada brecha del diagrama del problema (Sección 04) aprovechando la capacidad instalada de la entidad distrital.</p>
+        </div>
+
+        <div class="rec-hero">
+          <span class="pill-tag">Solución Seleccionada • Arquitectura Híbrida + Multinube Best-of-Breed</span>
+          <h3>Integración Híbrida (On-Premise / Edge) + AWS (Operación e IoT) + Google Cloud (Data Lake e IA)</h3>
+          <p>
+            Considerando que la entidad distrital de Bogotá ya cuenta con madurez operacional en <strong>Amazon Web Services (AWS)</strong> para sus aplicaciones productivas y en <strong>Google Cloud Platform (GCP)</strong> para sus Data Lakes analíticos, <strong>no resulta técnico ni financieramente eficiente migrar hacia un único proveedor</strong>. Se recomienda consolidar una <strong>arquitectura híbrida y multinube</strong> contratada al amparo del <strong>Acuerdo Marco de Precios de Nube Pública V (CCE-SNG-AMP-011-2026)</strong>, asignando a cada plataforma las cargas donde lidera el mercado e interconectándolas mediante un enlace privado dedicado de alta velocidad.
+          </p>
+          <div class="rec-specs">
+            <div class="spec-box">
+              <strong>1. Dominio Edge y On-Premise Distrital (12 Sedes)</strong>
+              Los 350 gateways ejecutan <em>AWS IoT Greengrass</em> localmente para filtrado y control crítico (&lt; 15 ms) con persistencia offline ante cortes WAN. El datacenter local conserva cargas sensibles con soberanía y se enlaza vía <em>AWS Direct Connect / VPN</em>.
+            </div>
+            <div class="spec-box">
+              <strong>2. Dominio Operativo e Ingesta Elástica en AWS</strong>
+              <em>AWS IoT Core</em> + <em>Amazon SQS / Kinesis</em> absorben picos de 120.000 msg/min; <em>AWS Lambda</em> y <em>Amazon EKS / EC2</em> ejecutan la lógica operativa y portales protegidos por <em>AWS WAF</em>, <em>ALB</em> y <em>Amazon CloudFront</em>.
+            </div>
+            <div class="spec-box">
+              <strong>3. Interconexión Privada Multinube (AWS ↔ GCP)</strong>
+              Enlace privado administrado mediante <em>AWS Interconnect – multicloud / Cross-Cloud Interconnect</em> con enrutamiento dinámico BGP y cifrado de capa 2 <em>MACsec</em>, evitando tránsito por Internet público y reduciendo costos de transferencia (egress).
+            </div>
+            <div class="spec-box">
+              <strong>4. Dominio Data Lake, Analítica e IA en GCP</strong>
+              Los datos curados fluyen privadamente hacia <em>Cloud Storage</em> (Data Lake por zonas) y <em>BigQuery</em> para consultas analíticas serverless, habilitando tableros gerenciales y modelos predictivos de mantenimiento en <em>Vertex AI</em>.
+            </div>
+          </div>
+        </div>
+
+        <!-- DIAGRAMA DE ARQUITECTURA MULTINUBE PROPUESTA (TO-BE) -->
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <h3>📐 Diagrama de la Arquitectura Híbrida y Multinube Propuesta</h3>
+            <span class="badge-state state-tobe">Solución Integral • Edge + AWS + GCP Privado</span>
+          </div>
+          <p>Flujo extremo a extremo desde las 12 sedes distritales y el datacenter local hacia el núcleo operativo en AWS y el Data Lake analítico en Google Cloud Platform.</p>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 1160 490" width="100%" style="min-width:900px; display:block;" role="img" aria-label="Diagrama de arquitectura híbrida y multinube AWS y GCP para entidad distrital de Bogotá">
+              <defs>
+                <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
+                </marker>
+                <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#f97316" />
+                </marker>
+                <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488" />
+                </marker>
+              </defs>
+
+              <!-- CAPA 1: ENTORNO LOCAL DISTRITAL (BOGOTÁ) -->
+              <rect x="12" y="18" width="255" height="370" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2" />
+              <rect x="12" y="18" width="255" height="36" rx="10" fill="#1e293b" />
+              <text x="139" y="41" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">1. ENTORNO LOCAL (BOGOTÁ)</text>
+
+              <rect x="25" y="68" width="229" height="135" rx="8" fill="#ffffff" stroke="#f97316" stroke-width="1.5" />
+              <text x="139" y="88" text-anchor="middle" fill="#0a1936" font-size="11.5" font-weight="bold">12 Sedes Críticas • Capa Edge</text>
+              <text x="139" y="107" text-anchor="middle" fill="#334155" font-size="10.5">• 350 Gateways (AWS IoT Greengrass)</text>
+              <text x="139" y="124" text-anchor="middle" fill="#334155" font-size="10.5">• Control local inmediato (&lt; 15 ms)</text>
+              <text x="139" y="141" text-anchor="middle" fill="#334155" font-size="10.5">• Buffer offline (Store &amp; Forward)</text>
+              <text x="139" y="160" text-anchor="middle" fill="#ea580c" font-size="10" font-weight="bold">MQTT/TLS 1.3 + Certificados X.509</text>
+
+              <rect x="25" y="218" width="229" height="152" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+              <text x="139" y="238" text-anchor="middle" fill="#0a1936" font-size="11.5" font-weight="bold">Datacenter On-Premise Entidad</text>
+              <text x="139" y="257" text-anchor="middle" fill="#334155" font-size="10.5">• Windows Server / Linux / SQL Local</text>
+              <text x="139" y="274" text-anchor="middle" fill="#334155" font-size="10.5">• Datos misionales con soberanía</text>
+              <text x="139" y="291" text-anchor="middle" fill="#334155" font-size="10.5">• Agente AWS Systems Manager</text>
+              <text x="139" y="312" text-anchor="middle" fill="#0284c7" font-size="10" font-weight="bold">Túnel Direct Connect / VPN IPSec</text>
+
+              <!-- CAPA 2: AWS (NÚCLEO OPERATIVO E IOT) -->
+              <rect x="302" y="18" width="335" height="370" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2.2" />
+              <rect x="302" y="18" width="335" height="36" rx="10" fill="#ea580c" />
+              <text x="469" y="41" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="bold">2. AWS • OPERACIÓN, PORTALES E IOT</text>
+
+              <rect x="317" y="68" width="305" height="135" rx="8" fill="#ffffff" stroke="#fdba74" stroke-width="1.5" />
+              <text x="469" y="88" text-anchor="middle" fill="#9a3412" font-size="11.5" font-weight="bold">Ingesta IoT y Procesamiento Elástico</text>
+              <text x="469" y="107" text-anchor="middle" fill="#1e293b" font-size="10.5">• AWS IoT Core (120.000 msg/min pico)</text>
+              <text x="469" y="124" text-anchor="middle" fill="#1e293b" font-size="10.5">• Amazon SQS / Kinesis (Desacoplamiento)</text>
+              <text x="469" y="141" text-anchor="middle" fill="#1e293b" font-size="10.5">• AWS Lambda (FaaS) + Amazon S3 (Staging)</text>
+              <text x="469" y="160" text-anchor="middle" fill="#ea580c" font-size="10" font-weight="bold">Escalado automático sin servidores ociosos</text>
+
+              <rect x="317" y="218" width="305" height="152" rx="8" fill="#ffffff" stroke="#fdba74" stroke-width="1.5" />
+              <text x="469" y="238" text-anchor="middle" fill="#9a3412" font-size="11.5" font-weight="bold">Aplicaciones Productivas y Seguridad</text>
+              <text x="469" y="257" text-anchor="middle" fill="#1e293b" font-size="10.5">• Amazon EKS / EC2 (Graviton) + Amazon RDS</text>
+              <text x="469" y="274" text-anchor="middle" fill="#1e293b" font-size="10.5">• ALB + Amazon CloudFront (CDN) + AWS WAF</text>
+              <text x="469" y="291" text-anchor="middle" fill="#1e293b" font-size="10.5">• AWS IAM + AWS KMS + CloudTrail</text>
+              <text x="469" y="312" text-anchor="middle" fill="#0a1936" font-size="10" font-weight="bold">VPC Privada • Alta Disponibilidad Multi-AZ</text>
+
+              <!-- CAPA 3: INTERCONEXIÓN PRIVADA MULTINUBE -->
+              <rect x="665" y="95" width="135" height="215" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+              <text x="732" y="122" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="bold">INTERCONEXIÓN</text>
+              <text x="732" y="137" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="bold">PRIVADA BGP</text>
+              <line x1="680" y1="150" x2="785" y2="150" stroke="#7dd3fc" stroke-width="1.5" />
+              <text x="732" y="172" text-anchor="middle" fill="#0a1936" font-size="10" font-weight="bold">AWS Interconnect</text>
+              <text x="732" y="186" text-anchor="middle" fill="#0a1936" font-size="10" font-weight="bold">Multicloud /</text>
+              <text x="732" y="200" text-anchor="middle" fill="#0a1936" font-size="10" font-weight="bold">Cross-Cloud</text>
+              <text x="732" y="224" text-anchor="middle" fill="#334155" font-size="9.5">• Cifrado MACsec</text>
+              <text x="732" y="240" text-anchor="middle" fill="#334155" font-size="9.5">• Sin Internet público</text>
+              <text x="732" y="256" text-anchor="middle" fill="#334155" font-size="9.5">• Reducción egress</text>
+              <text x="732" y="276" text-anchor="middle" fill="#ea580c" font-size="9.5" font-weight="bold">DXGW ↔ Cloud Router</text>
+
+              <!-- CAPA 4: GOOGLE CLOUD PLATFORM (DATA LAKE & IA) -->
+              <rect x="828" y="18" width="320" height="370" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.2" />
+              <rect x="828" y="18" width="320" height="36" rx="10" fill="#0d9488" />
+              <text x="988" y="41" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="bold">3. GOOGLE CLOUD • DATA LAKE E IA</text>
+
+              <rect x="843" y="68" width="290" height="135" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.5" />
+              <text x="988" y="88" text-anchor="middle" fill="#0f766e" font-size="11.5" font-weight="bold">Data Lake Institucional y ETL</text>
+              <text x="988" y="107" text-anchor="middle" fill="#1e293b" font-size="10.5">• Cloud Storage (Zonas Raw / Curated)</text>
+              <text x="988" y="124" text-anchor="middle" fill="#1e293b" font-size="10.5">• Pub/Sub + Dataflow (Pipelines Streaming)</text>
+              <text x="988" y="141" text-anchor="middle" fill="#1e293b" font-size="10.5">• Políticas Autoclass (Nearline/Coldline)</text>
+              <text x="988" y="160" text-anchor="middle" fill="#0d9488" font-size="10" font-weight="bold">Persistencia histórica a escala petabyte</text>
+
+              <rect x="843" y="218" width="290" height="152" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.5" />
+              <text x="988" y="238" text-anchor="middle" fill="#0f766e" font-size="11.5" font-weight="bold">Analítica Serverless e Inteligencia Artificial</text>
+              <text x="988" y="257" text-anchor="middle" fill="#1e293b" font-size="10.5">• BigQuery (Data Warehouse Serverless)</text>
+              <text x="988" y="274" text-anchor="middle" fill="#1e293b" font-size="10.5">• Vertex AI &amp; Gemini (Mantenimiento predictivo)</text>
+              <text x="988" y="291" text-anchor="middle" fill="#1e293b" font-size="10.5">• Cloud IAM + Cloud KMS + Cloud Audit Logs</text>
+              <text x="988" y="312" text-anchor="middle" fill="#0a1936" font-size="10" font-weight="bold">VPC Global Privada • Gobierno de Datos</text>
+
+              <!-- FLECHAS DE FLUJO -->
+              <line x1="254" y1="135" x2="297" y2="135" stroke="#f97316" stroke-width="2.5" marker-end="url(#arrowOrange)" />
+              <line x1="254" y1="290" x2="297" y2="290" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrowBlue)" />
+              <line x1="637" y1="202" x2="660" y2="202" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrowBlue)" />
+              <line x1="800" y1="202" x2="823" y2="202" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arrowTeal)" />
+
+              <!-- CAPA TRANSVERSAL INFERIOR: GOBIERNO MULTINUBE, CONTRATACIÓN Y FINOPS -->
+              <rect x="12" y="405" width="1136" height="68" rx="10" fill="#0a1936" stroke="#f97316" stroke-width="2" />
+              <text x="580" y="430" text-anchor="middle" fill="#fdba74" font-size="12" font-weight="bold">4. PLANO TRANSVERSAL DE GOBIERNO MULTINUBE, CONTRATACIÓN PÚBLICA Y FINOPS</text>
+              <text x="580" y="452" text-anchor="middle" fill="#e2e8f0" font-size="11">
+                Terraform (IaC unificada AWS + GCP)  •  CloudWatch + Cloud Monitoring  •  Optimización FinOps
+              </text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- MATRIZ DE CONSISTENCIA CASO -> SOLUCIÓN -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:28%;">Requerimiento del Caso (Sec. 04)</th>
+                <th style="width:36%;">Componente Multinube Seleccionado (AWS + GCP)</th>
+                <th style="width:36%;">Impacto Operativo y Financiero Verificable</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Latencia local &lt; 15 ms en 350 gateways</strong></td>
+                <td><span class="svc-pill">AWS IoT Greengrass</span> en gateways de las 12 sedes</td>
+                <td>Procesamiento determinístico en el borde y almacenamiento local ante fallos del enlace WAN.</td>
+              </tr>
+              <tr>
+                <td><strong>Ingesta pico de 120.000 msg/min y operación</strong></td>
+                <td><span class="svc-pill">AWS IoT Core</span> + <span class="svc-pill">SQS</span> + <span class="svc-pill">AWS Lambda</span> + <span class="svc-pill">EKS</span></td>
+                <td>Aprovecha la infraestructura productiva ya consolidada en AWS con escalado automático sin servidores ociosos.</td>
+              </tr>
+              <tr>
+                <td><strong>Integración privada AWS ↔ Data Lake GCP</strong></td>
+                <td><span class="svc-pill">AWS Interconnect – multicloud</span> / <span class="svc-pill">Cross-Cloud Interconnect</span></td>
+                <td>Comunicación privada BGP con cifrado MACsec sin transitar por Internet público y reducción de costos de egress.</td>
+              </tr>
+              <tr>
+                <td><strong>Analítica histórica y predicción sobre Data Lake</strong></td>
+                <td><span class="svc-pill">Cloud Storage</span> + <span class="svc-pill">BigQuery</span> + <span class="svc-pill">Vertex AI</span></td>
+                <td>Potencia el Data Lake existente en GCP mediante consultas SQL serverless a escala petabyte y modelos predictivos.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 09. REFERENCIAS BIBLIOGRÁFICAS -->
+      <section id="sec-9" class="sec">
+        <div class="sec-head">
+          <span class="kicker"></span>
+          <h2>Referencias Bibliográficas</h2>
+          <p>Fuentes académicas, estándares internacionales, marcos contractuales públicos y documentación técnica oficial que respaldan el portafolio.</p>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--accent);">
+          <h3 style="margin-bottom:0.85rem;">📚 Bibliografía Consultada</h3>
+          <div class="apa-item">Agencia Nacional de Contratación Pública — Colombia Compra Eficiente. (2026). <em>Acuerdo Marco de Precios (AMP/SDA) de Servicios de Nube Pública V (Proceso CCE-SNG-AMP-011-2026)</em>. Tienda Virtual del Estado Colombiano. https://www.colombiacompra.gov.co/</div>
+          <div class="apa-item">Amazon Web Services. (2026). <em>AWS Interconnect – multicloud y arquitectura de conectividad privada con Google Cloud</em>. https://aws.amazon.com/es/interconnect/multicloud/</div>
+          <div class="apa-item">Armbrust, M., Fox, A., Griffith, R., Joseph, A. D., Katz, R., Konwinski, A., Lee, G., Patterson, D., Rabkin, A., Stoica, I., &amp; Zaharia, M. (2010). A view of cloud computing. <em>Communications of the ACM</em>, <em>53</em>(4), 50–58. https://doi.org/10.1145/1721654.1721672</div>
+          <div class="apa-item">Chaparro Becerra, W. F. (2025). <em>Internet de las Cosas y Cloud Computing</em> (pp. 123–176). Ediciones USTA Tunja.</div>
+          <div class="apa-item">Google Cloud. (2026). <em>Cross-Cloud Interconnect, BigQuery y arquitectura de Data Lakes en Google Cloud</em>. https://cloud.google.com/docs/overview</div>
+          <div class="apa-item">IBM. (2026). <em>IBM Cloud architecture and Red Hat OpenShift on IBM Cloud</em>. IBM Documentation. https://cloud.ibm.com/docs</div>
+          <div class="apa-item">International Organization for Standardization. (2023). <em>Information technology — Cloud computing — Overview and vocabulary</em> (ISO/IEC Standard No. 22123-1:2023). https://www.iso.org/standard/82758.html</div>
+          <div class="apa-item">Mell, P., &amp; Grance, T. (2011). <em>The NIST definition of cloud computing</em> (Special Publication 800-145). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-145</div>
+          <div class="apa-item">Microsoft. (2026). <em>Arquitectura de Microsoft Azure, Azure Arc y entornos híbridos</em>. Microsoft Learn. https://learn.microsoft.com/es-es/azure/architecture/</div>
+          <div class="apa-item">Oracle. (2026). <em>Oracle Cloud Infrastructure (OCI) architecture and cloud regions</em>. Oracle Documentation. https://docs.oracle.com/en-us/iaas/</div>
+          <div class="apa-item">Shi, W., Cao, J., Zhang, Q., Li, Y., &amp; Xu, L. (2016). Edge computing: Vision and challenges. <em>IEEE Internet of Things Journal</em>, <em>3</em>(5), 637–646. https://doi.org/10.1109/JIOT.2016.2579198</div>
+        </div>
+		<div class="badge-provider bg-gcp">
+        <strong>Declaración de Uso de Inteligencia Artificial:</strong> En cumplimiento de las políticas de integridad académica de la Universidad Santo Tomás, se declara 
+		el uso del asistente de IA <strong>Google Gemini</strong> como apoyo técnico para la estructuración del código HTML5/CSS3/SVG interactivo y los esquemás gráficos de soporte.</strong>.
+      </div>
+      </section>
+
+      <!-- BARRA DE NAVEGACIÓN TIPO PRESENTACIÓN -->
+      <div class="pres-bar" aria-label="Controles de presentación">
+        <button type="button" class="pres-btn" id="btn-prev" disabled>← Anterior</button>
+        <div class="pres-center">
+          <span class="pres-status" id="pres-status">Diapositiva 1 de 9 • Portada y Subportada</span>
+          <div class="pres-dots" id="pres-dots"></div>
+        </div>
+        <button type="button" class="pres-btn" id="btn-next">Siguiente →</button>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- FOOTER PERMANENTE CON DECLARACIÓN DE USO DE IA EN TODAS LAS PESTAÑAS -->
+  <footer class="usta-footer">
+    <div class="footer-inner">
+      <div class="footer-ia">
+        <strong>Declaración de Uso de Inteligencia Artificial:</strong> En cumplimiento de las políticas de integridad académica de la Universidad Santo Tomás, se declara 
+		el uso del asistente de IA <strong>Google Gemini</strong> como apoyo técnico para la estructuración del código HTML5/CSS3/SVG interactivo y los esquemás gráficos de soporte.</strong>.
+      </div>
+      <div class="footer-copy">
+        <strong>Universidad Santo Tomás — Seccional Tunja</strong> | Esp. en Gestión de Nuevas Tecnologías de las Telecomunicaciones • Portafolio Cloud Computing (2026)
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SLIDES = [
+      { id: "sec-1", label: "Portada y Subportada" },
+      { id: "sec-2", label: "Guía de Navegación" },
+      { id: "sec-3", label: "Organizador Gráfico" },
+      { id: "sec-4", label: "Caso a Analizar" },
+      { id: "sec-5", label: "Proveedores" },
+      { id: "sec-6", label: "Lo Sobresaliente" },
+      { id: "sec-7", label: "8 Dimensiones" },
+      { id: "sec-8", label: "Recomendación" },
+      { id: "sec-9", label: "Referencias" }
+    ];
+
+    let currentIdx = 0;
+
+    const dotsContainer = document.getElementById('pres-dots');
+    SLIDES.forEach((s, idx) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'dot' + (idx === 0 ? ' active' : '');
+      dot.title = (idx + 1) + '. ' + s.label;
+      dot.setAttribute('data-idx', idx);
+      dotsContainer.appendChild(dot);
+    });
+
+    function goToSlide(index) {
+      if (index < 0 || index >= SLIDES.length) return;
+      currentIdx = index;
+      const targetId = SLIDES[index].id;
+
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-sec') === targetId);
+      });
+      document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) targetEl.classList.add('active');
+
+      document.getElementById('pres-status').textContent =
+        'Diapositiva ' + (index + 1) + ' de ' + SLIDES.length + ' • ' + SLIDES[index].label;
+      document.getElementById('btn-prev').disabled = (index === 0);
+      document.getElementById('btn-next').disabled = (index === SLIDES.length - 1);
+      document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === index));
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('click', function (e) {
+      const secBtn = e.target.closest('[data-sec]');
+      if (secBtn) {
+        const targetId = secBtn.getAttribute('data-sec');
+        const foundIdx = SLIDES.findIndex(s => s.id === targetId);
+        if (foundIdx !== -1) goToSlide(foundIdx);
+        return;
+      }
+
+      const dotBtn = e.target.closest('[data-idx]');
+      if (dotBtn) {
+        goToSlide(parseInt(dotBtn.getAttribute('data-idx'), 10));
+        return;
+      }
+
+      if (e.target.closest('#btn-prev')) {
+        goToSlide(currentIdx - 1);
+        return;
+      }
+
+      if (e.target.closest('#btn-next')) {
+        goToSlide(currentIdx + 1);
+        return;
+      }
+
+      const fBtn = e.target.closest('[data-dim]');
+      if (fBtn) {
+        const dim = fBtn.getAttribute('data-dim');
+        document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+        fBtn.classList.add('active');
+        document.querySelectorAll('#dim-tbody tr').forEach(row => {
+          row.style.display = (dim === 'all' || row.getAttribute('data-row') === dim) ? '' : 'none';
+        });
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') goToSlide(currentIdx + 1);
+      if (e.key === 'ArrowLeft') goToSlide(currentIdx - 1);
+    });
+  </script>
+</body>
+</html>

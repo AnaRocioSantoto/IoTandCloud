@@ -358,8 +358,37 @@
       margin-top: 0.8rem;
     }
     .apa-ref-item { padding-left: 1.8rem; text-indent: -1.8rem; margin-bottom: 0.8rem; font-size: 0.88rem; }
-    .usta-footer { background: var(--navy); color: #94a3b8; text-align: center; padding: 1rem; font-size: 0.8rem; }
-    .usta-footer strong { color: #fff; }
+    /* FOOTER  */
+    .usta-footer {
+      background: #050d1f;
+      color: #cbd5e1;
+      padding: 1.15rem 2rem;
+      font-size: 0.8rem;
+      border-top: 3px solid var(--accent);
+    }
+    .footer-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .footer-ia {
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 4px solid var(--accent);
+      padding: 0.65rem 0.95rem;
+      border-radius: 0 8px 8px 0;
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+    .footer-ia strong { color: #fdba74; }
+    .footer-copy {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.78rem;
+    }
+    .footer-copy strong { color: #ffffff; }
   </style>
 </head>
 <body>
@@ -870,8 +899,16 @@
 
   </main>
 
-  <footer class="usta-footer">
-    <strong>Universidad Santo Tomás — Seccional Tunja</strong> | Campus Virtual • Esp. en Gestión de Nuevas Tecnologías de las Telecomunicaciones 
+ <footer class="usta-footer">
+    <div class="footer-inner">
+      <div class="footer-ia">
+        <strong>Declaración de Uso de Inteligencia Artificial:</strong> En cumplimiento de las políticas de integridad académica de la Universidad Santo Tomás, se declara 
+		el uso del asistente de IA <strong>Google Gemini</strong> como apoyo técnico para la estructuración del código HTML5/CSS3/SVG interactivo y los esquemás gráficos de soporte.</strong>.
+      </div>
+      <div class="footer-copy">
+        <strong>Universidad Santo Tomás — Seccional Tunja</strong> | Esp. en Gestión de Nuevas Tecnologías de las Telecomunicaciones • Portafolio Cloud Computing (2026)
+      </div>
+    </div>
   </footer>
 
   <!-- MODAL DETALLE -->
